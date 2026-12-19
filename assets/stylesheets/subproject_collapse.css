@@ -1,0 +1,130 @@
+/* Hide nested lists only while the script is about to run (no flash). */
+html.subproject-collapse-pending #projects-index li > ul.projects { display: none; }
+#projects-index ul.projects[hidden] { display: none; }
+
+#projects-index .sc-toolbar { margin: 0 0 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+#projects-index .sc-btn {
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9em;
+  padding: 2px 10px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  opacity: 0.75;
+}
+#projects-index .sc-btn:hover,
+#projects-index .sc-btn:focus-visible { opacity: 1; }
+
+/* toggle chevron (works in LTR and RTL, follows the text color) */
+#projects-index .sc-toggle,
+#projects-index .sc-spacer {
+  display: inline-block;
+  inline-size: 1.4em;
+  block-size: 1.4em;
+  vertical-align: middle;
+  margin-inline-end: 4px;
+}
+#projects-index .sc-toggle {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 3px;
+}
+#projects-index .sc-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+#projects-index .sc-toggle::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.45em;
+  height: 0.45em;
+  /* physical borders on purpose: the rotation below does the RTL work */
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translate(-50%, -65%) rotate(45deg); /* open: points down */
+  transition: transform 0.15s ease;
+}
+/* collapsed: points to the end of the reading direction */
+#projects-index .sc-toggle[aria-expanded="false"]::before { transform: translate(-70%, -50%) rotate(-45deg); }
+.rtl #projects-index .sc-toggle[aria-expanded="false"]::before,
+#projects-index:dir(rtl) .sc-toggle[aria-expanded="false"]::before { transform: translate(-30%, -50%) rotate(135deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  #projects-index .sc-toggle::before { transition: none; }
+}
+
+/* number of (nested) subprojects, shown while collapsed */
+#projects-index .sc-count {
+  display: none;
+  margin-inline-start: 6px;
+  padding: 0 7px;
+  font-size: 0.8em;
+  line-height: 1.6;
+  border-radius: 10px;
+  background: rgba(127, 127, 127, 0.25);
+  vertical-align: middle;
+}
+#projects-index li.sc-collapsed > div .sc-count { display: inline-block; }
+
+/* ------------------------------------------------------------------
+   Layout: tidy, consistent rows and indentation whatever the theme does
+   (cards, grids, plain lists).
+   ------------------------------------------------------------------ */
+
+/* every project row: toggle | name | count | icons, vertically centred */
+#projects-index ul.projects li > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  box-sizing: border-box;
+}
+#projects-index ul.projects li > div > .description,
+#projects-index ul.projects li > div > .wiki {
+  flex: 1 1 100%;
+  margin-inline-start: calc(1.4em + 10px); /* align under the name */
+}
+
+/* nested levels: one guide line, one fixed indent step, no theme margins */
+#projects-index ul.projects ul.projects {
+  list-style: none;
+  margin: 2px 0 6px;
+  margin-inline-start: 0.7em;               /* centre of the parent's toggle */
+  padding: 0;
+  padding-inline-start: 1.2em;
+  border: 0;
+  border-inline-start: 1px solid rgba(127, 127, 127, 0.35);
+}
+#projects-index ul.projects ul.projects > li {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: none;
+  list-style: none;
+}
+#projects-index ul.projects ul.projects > li > div {
+  padding: 5px 8px;
+  border-radius: 4px;
+  min-block-size: 2em;
+}
+#projects-index ul.projects ul.projects > li > div:hover { background: rgba(127, 127, 127, 0.12); }
+
+/* an expanded top-level card takes the whole row instead of squeezing
+   next to the other cards and stretching them */
+#projects-index ul.projects.root > li.root:not(.sc-collapsed):has(> ul.projects) {
+  grid-column: 1 / -1;
+  flex: 1 0 100%;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+#projects-index ul.projects.root { align-items: start; }
+
+/* collapsed cards must not stretch to the height of an open neighbour */
+#projects-index ul.projects.root > li.root { align-self: start; }

@@ -1,0 +1,18 @@
+<% states = RedmineSubprojectCollapse::STATES.map { |s| [l("subproject_collapse_state_#{s}"), s] } %>
+
+<p>
+  <label for="settings_default_state"><%= l(:subproject_collapse_setting_default_state) %></label>
+  <%= select_tag 'settings[default_state]',
+                 options_for_select(states, settings['default_state']),
+                 id: 'settings_default_state' %>
+</p>
+
+<% { 'remember_state' => :subproject_collapse_setting_remember_state,
+     'show_count' => :subproject_collapse_setting_show_count,
+     'expand_on_filter' => :subproject_collapse_setting_expand_on_filter }.each do |key, label| %>
+  <p>
+    <label for="settings_<%= key %>"><%= l(label) %></label>
+    <%= hidden_field_tag "settings[#{key}]", '0', id: nil %>
+    <%= check_box_tag "settings[#{key}]", '1', settings[key].to_s == '1', id: "settings_#{key}" %>
+  </p>
+<% end %>

@@ -1,0 +1,47 @@
+# Changelog for Redmine Subproject Collapse
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## 1.0.0 - 2026-12-20
+
+### Added
+
+* Redmine 6 and 7 support (still 5)
+* Settings page, per-user remembered state, subproject counter, separate expand/collapse all buttons
+* Arabic translation and RTL support, translations moved to Redmine locale files
+
+### Changed
+
+* Rewritten without jQuery, accessible `<button>` toggles
+* Assets renamed to `subproject_collapse.js/.css`; hook replaced by a view partial
+
+### Fixed
+
+* "Collapse all Expand all" link text and double toggling of the global link
+* Subprojects staying hidden when JavaScript fails
+
+## 0.2.0 - 2023-01-05
+
+### Added
+
+* Redmine 5 Support (breaking change)
+* translations (en, de, fr, pl, ja)
+
+### Changed
+
+* loading of plugin assets to load only on projects index page
+
+## 0.1.0 - 2021-10-11
+
+### Added
+
+* subproject list collapse with toggle link to collapse all or undo it
+
+## 0.0.1 - 2017-03-14
+
+### Added
+
+* initial commit

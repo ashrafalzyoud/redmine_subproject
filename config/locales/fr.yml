@@ -1,0 +1,13 @@
+fr:
+  subproject_collapse_expand_all: "Tout déplier"
+  subproject_collapse_collapse_all: "Tout plier"
+  subproject_collapse_expand: "Afficher les sous-projets"
+  subproject_collapse_collapse: "Masquer les sous-projets"
+  subproject_collapse_count: "Sous-projets : %{n}"
+  subproject_collapse_setting_default_state: "État initial"
+  subproject_collapse_state_collapsed: "Tout plié"
+  subproject_collapse_state_first_level: "Premier niveau ouvert"
+  subproject_collapse_state_expanded: "Tout déplié"
+  subproject_collapse_setting_remember_state: "Mémoriser le choix de chaque utilisateur (dans le navigateur)"
+  subproject_collapse_setting_show_count: "Afficher le nombre de sous-projets sur les projets pliés"
+  subproject_collapse_setting_expand_on_filter: "Tout ouvrir lorsqu'un filtre est appliqué"

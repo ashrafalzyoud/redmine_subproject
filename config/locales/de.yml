@@ -1,0 +1,13 @@
+de:
+  subproject_collapse_expand_all: "Alle ausklappen"
+  subproject_collapse_collapse_all: "Alle einklappen"
+  subproject_collapse_expand: "Unterprojekte anzeigen"
+  subproject_collapse_collapse: "Unterprojekte ausblenden"
+  subproject_collapse_count: "Unterprojekte: %{n}"
+  subproject_collapse_setting_default_state: "Anfangszustand"
+  subproject_collapse_state_collapsed: "Alles eingeklappt"
+  subproject_collapse_state_first_level: "Erste Ebene offen"
+  subproject_collapse_state_expanded: "Alles ausgeklappt"
+  subproject_collapse_setting_remember_state: "Auswahl jedes Benutzers merken (im Browser)"
+  subproject_collapse_setting_show_count: "Anzahl der Unterprojekte bei eingeklappten Projekten anzeigen"
+  subproject_collapse_setting_expand_on_filter: "Bei aktivem Filter alles aufklappen"

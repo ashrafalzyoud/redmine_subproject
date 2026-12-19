@@ -1,0 +1,6 @@
+<% if controller_name == 'projects' && action_name == 'index' %>
+  <%= tag.meta name: 'subproject-collapse-config',
+               content: RedmineSubprojectCollapse.client_config(User.current.id).to_json %>
+  <%= javascript_include_tag 'subproject_collapse', plugin: 'redmine_subproject_collapse' %>
+  <%= stylesheet_link_tag 'subproject_collapse', plugin: 'redmine_subproject_collapse' %>
+<% end %>

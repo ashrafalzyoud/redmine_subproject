@@ -1,0 +1,186 @@
+/*
+ * Redmine Subproject Collapse
+ * Vanilla JS (no jQuery) so it works on Redmine 5, 6 and 7.
+ *
+ * Expects the markup produced by Redmine's render_project_hierarchy:
+ *   #projects-index > ul.projects > li > div (+ ul.projects > li ...)
+ */
+(function () {
+  'use strict';
+
+  var META_NAME = 'subproject-collapse-config';
+  var PENDING = 'subproject-collapse-pending';
+  var html = document.documentElement;
+
+  var meta = document.querySelector('meta[name="' + META_NAME + '"]');
+  var cfg = null;
+  try { cfg = meta && JSON.parse(meta.getAttribute('content')); } catch (e) { cfg = null; }
+  if (!cfg) { return; }
+
+  // Hide nested lists right away (before first paint) to avoid a flash.
+  // init() always removes this class again, so a JS error can never leave
+  // subprojects hidden for good.
+  html.classList.add(PENDING);
+
+  /* ---------- storage (per user, per browser) ---------- */
+
+  function loadState() {
+    if (!cfg.remember) { return {}; }
+    try {
+      var raw = window.localStorage.getItem(cfg.storageKey);
+      var obj = raw ? JSON.parse(raw) : {};
+      return obj && typeof obj === 'object' ? obj : {};
+    } catch (e) { return {}; }
+  }
+
+  function saveState(state) {
+    if (!cfg.remember) { return; }
+    try { window.localStorage.setItem(cfg.storageKey, JSON.stringify(state)); } catch (e) { /* private mode, quota... */ }
+  }
+
+  /* ---------- helpers ---------- */
+
+  function childByTag(el, tag, cls) {
+    for (var i = 0; i < el.children.length; i++) {
+      var c = el.children[i];
+      if (c.tagName === tag && (!cls || c.classList.contains(cls))) { return c; }
+    }
+    return null;
+  }
+
+  function projectKey(li, fallback) {
+    var head = childByTag(li, 'DIV');
+    var a = head && head.querySelector('a[href*="/projects/"]');
+    var m = a && a.getAttribute('href').match(/\/projects\/([^\/?#]+)/);
+    return m ? m[1] : 'idx' + fallback;
+  }
+
+  function depthOf(li, root) {
+    var d = 0;
+    for (var p = li.parentNode; p && p !== root; p = p.parentNode) {
+      if (p.tagName === 'LI') { d++; }
+    }
+    return d;
+  }
+
+  function filtered() {
+    // A name/status filter makes Redmine render only matching branches:
+    // keep everything open so results are never hidden.
+    return cfg.expandOnFilter && /(^|[?&])(f%5B%5D|f\[\]|name=|search=)/.test(window.location.search);
+  }
+
+  function defaultOpen(depth) {
+    if (filtered()) { return true; }
+    switch (cfg.defaultState) {
+      case 'expanded': return true;
+      case 'first_level': return depth === 0;
+      default: return false;
+    }
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (text != null) { e.textContent = text; }
+    return e;
+  }
+
+  /* ---------- main ---------- */
+
+  function init() {
+    try {
+      var root = document.getElementById('projects-index');
+      if (!root || root.getAttribute('data-subproject-collapse') === '1') { return; }
+
+      var saved = loadState();
+      var useSaved = !filtered();
+      var items = [];
+      var leaves = [];
+      var uid = 0;
+
+      Array.prototype.forEach.call(root.querySelectorAll('li'), function (li, i) {
+        var head = childByTag(li, 'DIV');
+        if (!head) { return; }
+        var ul = childByTag(li, 'UL', 'projects');
+        if (!ul) { leaves.push(head); return; }
+
+        var key = projectKey(li, i);
+        var depth = depthOf(li, root);
+        var listId = 'sc-list-' + (++uid);
+        ul.id = ul.id || listId;
+
+        var btn = el('button', 'sc-toggle');
+        btn.type = 'button';
+        btn.setAttribute('aria-controls', ul.id);
+        head.insertBefore(btn, head.firstChild);
+
+        var badge = null;
+        if (cfg.showCount) {
+          var n = ul.querySelectorAll('li').length;
+          badge = el('span', 'sc-count', String(n));
+          badge.title = cfg.labels.count.replace('__COUNT__', n);
+          // after the project link/name, before the description
+          var link = head.querySelector('a');
+          if (link && link.parentNode === head) { link.insertAdjacentElement('afterend', badge); } else { head.appendChild(badge); }
+        }
+
+        items.push({ li: li, ul: ul, btn: btn, key: key, depth: depth });
+      });
+
+      if (!items.length) { return; }
+
+      // keep names aligned: leaves get a spacer the width of the toggle
+      leaves.forEach(function (head) { head.insertBefore(el('span', 'sc-spacer'), head.firstChild); });
+
+      function setOpen(item, open) {
+        item.ul.hidden = !open;
+        item.li.classList.toggle('sc-collapsed', !open);
+        item.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        var label = open ? cfg.labels.collapse : cfg.labels.expand;
+        item.btn.setAttribute('aria-label', label);
+        item.btn.title = label;
+      }
+
+      function isOpen(item) { return !item.ul.hidden; }
+
+      items.forEach(function (item) {
+        var open = useSaved && Object.prototype.hasOwnProperty.call(saved, item.key)
+          ? !!saved[item.key]
+          : defaultOpen(item.depth);
+        setOpen(item, open);
+        item.btn.addEventListener('click', function () {
+          var next = !isOpen(item);
+          setOpen(item, next);
+          saved[item.key] = next;
+          saveState(saved);
+        });
+      });
+
+      // toolbar: expand all / collapse all
+      var bar = el('div', 'sc-toolbar');
+      bar.setAttribute('role', 'group');
+      [['expand', cfg.labels.expandAll, true], ['collapse', cfg.labels.collapseAll, false]].forEach(function (d) {
+        var b = el('button', 'sc-btn sc-btn-' + d[0], d[1]);
+        b.type = 'button';
+        b.addEventListener('click', function () {
+          items.forEach(function (item) { setOpen(item, d[2]); saved[item.key] = d[2]; });
+          saveState(saved);
+        });
+        bar.appendChild(b);
+      });
+      root.insertBefore(bar, root.firstChild);
+
+      root.setAttribute('data-subproject-collapse', '1');
+    } finally {
+      html.classList.remove(PENDING);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+  // Turbo/Turbolinks style navigation, if a theme or future Redmine uses it
+  document.addEventListener('turbo:load', init);
+})();

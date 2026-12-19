@@ -1,0 +1,13 @@
+ja:
+  subproject_collapse_expand_all: "すべて展開"
+  subproject_collapse_collapse_all: "すべて折りたたむ"
+  subproject_collapse_expand: "サブプロジェクトを表示"
+  subproject_collapse_collapse: "サブプロジェクトを隠す"
+  subproject_collapse_count: "サブプロジェクト: %{n}"
+  subproject_collapse_setting_default_state: "初期状態"
+  subproject_collapse_state_collapsed: "すべて折りたたむ"
+  subproject_collapse_state_first_level: "第1階層を開く"
+  subproject_collapse_state_expanded: "すべて展開"
+  subproject_collapse_setting_remember_state: "各ユーザーの選択を記憶する(ブラウザ内)"
+  subproject_collapse_setting_show_count: "折りたたまれたプロジェクトにサブプロジェクト数を表示"
+  subproject_collapse_setting_expand_on_filter: "フィルタ適用時はすべて開く"

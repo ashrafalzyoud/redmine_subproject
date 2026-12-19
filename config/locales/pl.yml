@@ -1,0 +1,13 @@
+pl:
+  subproject_collapse_expand_all: "Rozwiń wszystkie"
+  subproject_collapse_collapse_all: "Zwiń wszystkie"
+  subproject_collapse_expand: "Pokaż podprojekty"
+  subproject_collapse_collapse: "Ukryj podprojekty"
+  subproject_collapse_count: "Podprojekty: %{n}"
+  subproject_collapse_setting_default_state: "Stan początkowy"
+  subproject_collapse_state_collapsed: "Wszystko zwinięte"
+  subproject_collapse_state_first_level: "Pierwszy poziom otwarty"
+  subproject_collapse_state_expanded: "Wszystko rozwinięte"
+  subproject_collapse_setting_remember_state: "Zapamiętaj wybór każdego użytkownika (w przeglądarce)"
+  subproject_collapse_setting_show_count: "Pokaż liczbę podprojektów przy zwiniętych projektach"
+  subproject_collapse_setting_expand_on_filter: "Rozwiń wszystko po zastosowaniu filtra"

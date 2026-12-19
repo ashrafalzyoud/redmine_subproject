@@ -1,0 +1,13 @@
+ar:
+  subproject_collapse_expand_all: "فتح الكل"
+  subproject_collapse_collapse_all: "طي الكل"
+  subproject_collapse_expand: "عرض المشاريع الفرعية"
+  subproject_collapse_collapse: "إخفاء المشاريع الفرعية"
+  subproject_collapse_count: "المشاريع الفرعية: %{n}"
+  subproject_collapse_setting_default_state: "الحالة الابتدائية"
+  subproject_collapse_state_collapsed: "الكل مطوي"
+  subproject_collapse_state_first_level: "المستوى الأول مفتوح"
+  subproject_collapse_state_expanded: "الكل مفتوح"
+  subproject_collapse_setting_remember_state: "تذكّر اختيار كل مستخدم (في المتصفح)"
+  subproject_collapse_setting_show_count: "عرض عدد المشاريع الفرعية على المشاريع المطوية"
+  subproject_collapse_setting_expand_on_filter: "فتح كل شيء عند تطبيق فلتر"

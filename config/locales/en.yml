@@ -1,0 +1,13 @@
+en:
+  subproject_collapse_expand_all: "Expand all"
+  subproject_collapse_collapse_all: "Collapse all"
+  subproject_collapse_expand: "Show subprojects"
+  subproject_collapse_collapse: "Hide subprojects"
+  subproject_collapse_count: "Subprojects: %{n}"
+  subproject_collapse_setting_default_state: "Initial state"
+  subproject_collapse_state_collapsed: "All collapsed"
+  subproject_collapse_state_first_level: "First level open"
+  subproject_collapse_state_expanded: "All expanded"
+  subproject_collapse_setting_remember_state: "Remember each user's choice (in the browser)"
+  subproject_collapse_setting_show_count: "Show the number of subprojects on collapsed projects"
+  subproject_collapse_setting_expand_on_filter: "Open everything when a filter is applied"
