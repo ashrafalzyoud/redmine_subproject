@@ -1080,7 +1080,7 @@
   --sc-columns: minmax(10rem, 2.4fr) minmax(6rem, 1.2fr) minmax(5.5rem, .9fr);
 }
 #projects-index.sc-enhanced.sc-hide-details .sc-content[data-view="table"] .sc-updated { grid-column: 3; }
-@container (max-width: 960px) {
+@media (max-width: 1040px) {
   #projects-index.sc-enhanced.sc-hide-details[data-view="table"] :is(.sc-table-head, ul.projects.sc-content[data-view="table"]) {
     min-inline-size: 410px;
   }
