@@ -1,4 +1,13 @@
-<% states = RedmineSubprojectCollapse::STATES.map { |s| [l("subproject_collapse_state_#{s}"), s] } %>
+<% states = RedmineSubprojectCollapse::STATES.map { |s| [l("subproject_collapse_state_#{s}", default: I18n.t("subproject_collapse_state_#{s}", locale: :en)), s] } %>
+<% views = RedmineSubprojectCollapse::VIEWS.map { |v| [l("subproject_collapse_#{v}", default: I18n.t("subproject_collapse_#{v}", locale: :en)), v] } %>
+<% settings = RedmineSubprojectCollapse::DEFAULT_SETTINGS.merge(settings) %>
+
+<p>
+  <label for="settings_default_view"><%= l(:subproject_collapse_setting_default_view, default: I18n.t(:subproject_collapse_setting_default_view, locale: :en)) %></label>
+  <%= select_tag 'settings[default_view]',
+                 options_for_select(views, settings['default_view']),
+                 id: 'settings_default_view' %>
+</p>
 
 <p>
   <label for="settings_default_state"><%= l(:subproject_collapse_setting_default_state) %></label>
@@ -9,9 +18,10 @@
 
 <% { 'remember_state' => :subproject_collapse_setting_remember_state,
      'show_count' => :subproject_collapse_setting_show_count,
-     'expand_on_filter' => :subproject_collapse_setting_expand_on_filter }.each do |key, label| %>
+     'expand_on_filter' => :subproject_collapse_setting_expand_on_filter,
+     'show_metrics' => :subproject_collapse_setting_show_metrics }.each do |key, label| %>
   <p>
-    <label for="settings_<%= key %>"><%= l(label) %></label>
+    <label for="settings_<%= key %>"><%= l(label, default: I18n.t(label, locale: :en)) %></label>
     <%= hidden_field_tag "settings[#{key}]", '0', id: nil %>
     <%= check_box_tag "settings[#{key}]", '1', settings[key].to_s == '1', id: "settings_#{key}" %>
   </p>
