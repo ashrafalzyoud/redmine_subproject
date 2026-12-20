@@ -104,6 +104,7 @@
         var ul = childByTag(li, 'UL', 'projects');
         if (!ul) { leaves.push(head); return; }
 
+        li.classList.add('sc-parent');
         var key = projectKey(li, i);
         var depth = depthOf(li, root);
         var listId = 'sc-list-' + (++uid);
@@ -127,6 +128,15 @@
         items.push({ li: li, ul: ul, btn: btn, key: key, depth: depth });
       });
 
+      // each top-level project gets its own accent colour (stable per project)
+      var HUES = [212, 262, 172, 24, 338, 142, 198, 42];
+      Array.prototype.forEach.call(root.querySelectorAll('li.root'), function (li, i) {
+        var k = projectKey(li, i), h = 0;
+        for (var c = 0; c < k.length; c++) { h = (h * 31 + k.charCodeAt(c)) >>> 0; }
+        li.classList.add('sc-root');
+        li.style.setProperty('--sc-hue', HUES[h % HUES.length]);
+      });
+
       if (!items.length) { return; }
 
       // keep names aligned: leaves get a spacer the width of the toggle
@@ -141,6 +151,9 @@
         item.btn.title = label;
       }
 
+      // animate only in response to the user, never on page load
+      function motion() { root.classList.add('sc-ready'); }
+
       function isOpen(item) { return !item.ul.hidden; }
 
       items.forEach(function (item) {
@@ -149,6 +162,7 @@
           : defaultOpen(item.depth);
         setOpen(item, open);
         item.btn.addEventListener('click', function () {
+          motion();
           var next = !isOpen(item);
           setOpen(item, next);
           saved[item.key] = next;
@@ -163,6 +177,7 @@
         var b = el('button', 'sc-btn sc-btn-' + d[0], d[1]);
         b.type = 'button';
         b.addEventListener('click', function () {
+          motion();
           items.forEach(function (item) { setOpen(item, d[2]); saved[item.key] = d[2]; });
           saveState(saved);
         });

@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.0 - 2026-12-20
+
+### Changed
+
+* New card design: responsive grid, accent colour per top-level project, opened cards span the full row with their subprojects as tiles, deeper levels as a compact tree, count pills, round toggles, smooth open animation (reduced-motion aware)
+* Works over themes that lay the list out with CSS columns
+
 ## 1.0.0 - 2026-12-20
 
 ### Added
