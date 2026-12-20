@@ -110,6 +110,8 @@
       var root = document.getElementById('projects-index');
       if (!root || root.getAttribute('data-subproject-collapse') === '1') { return; }
 
+      var topList = null;      // set by layout()
+      var currentCols = 1;
       var saved = loadState();
       var useSaved = !filtered();
       var items = [];
@@ -190,6 +192,19 @@
       // keep names aligned: leaves get a spacer the width of the toggle
       leaves.forEach(function (head) { head.insertBefore(el('span', 'sc-spacer'), head.firstChild); });
 
+      // Place a top-level card in the grid inline (!important) so a theme's own
+      // grid-row / grid-column / justify rules cannot pin cards into one row.
+      function placeCard(li) {
+        if (!topList || li.parentNode !== topList) { return; }
+        var size = li.getAttribute('data-sc-size');
+        var open = li.classList.contains('sc-parent') && !li.classList.contains('sc-collapsed');
+        var col = 'auto';
+        if (open && size === 'lg') { col = '1 / -1'; }
+        else if (open && size === 'md' && currentCols > 1) { col = 'span 2'; }
+        li.style.setProperty('grid-column', col, 'important');
+        li.style.setProperty('grid-row', 'auto', 'important');
+      }
+
       function setOpen(item, open) {
         item.ul.hidden = !open;
         item.li.classList.toggle('sc-collapsed', !open);
@@ -197,6 +212,7 @@
         var label = open ? cfg.labels.collapse : cfg.labels.expand;
         item.btn.setAttribute('aria-label', label);
         item.btn.title = label;
+        placeCard(item.li);
       }
 
       // animate only in response to the user, never on page load
@@ -235,7 +251,7 @@
 
       // ---- layout: measured by script, applied inline with !important so a
       // theme's own column/flex rules cannot break the grid ------------------
-      var topList = root.querySelector('ul.projects.root') || root.querySelector('ul.projects');
+      topList = root.querySelector('ul.projects.root') || root.querySelector('ul.projects');
       function imp(node, props) {
         Object.keys(props).forEach(function (k) { node.style.setProperty(k, props[k], 'important'); });
       }
@@ -245,6 +261,7 @@
         var w = holder.getBoundingClientRect().width || root.getBoundingClientRect().width || window.innerWidth;
         var GAP = 18, MIN = 330;
         var cols = Math.max(1, Math.floor((w + GAP) / (MIN + GAP)));
+        currentCols = cols;
         root.setAttribute('data-sc-cols', cols);
         imp(topList, {
           display: 'grid', 'grid-template-columns': 'repeat(' + cols + ', minmax(0, 1fr))',
@@ -254,7 +271,8 @@
         });
         Array.prototype.forEach.call(topList.children, function (li) {
           if (li.tagName !== 'LI') { return; }
-          imp(li, { float: 'none', width: 'auto', 'max-width': 'none', margin: '0', display: 'block', 'min-width': '0' });
+          imp(li, { float: 'none', width: 'auto', 'inline-size': 'auto', 'max-width': 'none', 'max-inline-size': 'none', margin: '0', display: 'block', 'min-width': '0', 'justify-self': 'stretch', 'align-self': 'start', position: 'relative', left: 'auto', right: 'auto', top: 'auto' });
+          placeCard(li);
         });
         // cards wide enough for two-column tiles
         Array.prototype.forEach.call(topList.children, function (li) {
