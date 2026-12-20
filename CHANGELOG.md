@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.0.9 - 2026-12-20
+
+### Fixed
+
+* No more flash of the standard list before the advanced view appears: while the advanced view is being built the native list is hidden behind a calm placeholder. It is released as soon as the view is ready, on any error, and after 2 seconds at the latest. Standard mode is unaffected.
+
 ## 2.0.8 - 2026-12-20
 
 ### Added

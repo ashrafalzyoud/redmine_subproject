@@ -989,15 +989,17 @@
     root.before(bar);
   }
 
+  function released() { document.documentElement.classList.remove('sc-booting'); }
+
   function init() {
     const root = document.getElementById('projects-index');
-    if (!root || root.classList.contains('sc-enhanced')) return;
-    if (cfg.mode === 'native') { offerAdvanced(root); return; }
+    if (!root || root.classList.contains('sc-enhanced')) { released(); return; }
+    if (cfg.mode === 'native') { offerAdvanced(root); released(); return; }
     const list = child(root, 'UL', 'projects');
-    if (!list || !list.children.length) return;
+    if (!list || !list.children.length) { released(); return; }
     try { start(root, list, capture(list)); } catch (error) {
       if (window.console) console.warn('Redmine project workspace skipped an unsupported board.', error);
-    }
+    } finally { released(); }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

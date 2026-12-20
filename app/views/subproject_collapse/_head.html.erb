@@ -5,6 +5,10 @@
   <% projects = native_board && mode == 'advanced' ? RedmineSubprojectCollapse::ProjectMetadata.new(User.current, entries, self).as_json : {} %>
   <%= tag.meta name: 'subproject-collapse-config',
                content: RedmineSubprojectCollapse.client_config(User.current.id, projects: projects, mode: mode).to_json %>
+  <% if mode == 'advanced' && native_board %>
+    <%# Hide the native list until the advanced view is built; always released after 2s as a safety net. %>
+    <%= javascript_tag "document.documentElement.classList.add('sc-booting');setTimeout(function(){document.documentElement.classList.remove('sc-booting')},2000);" %>
+  <% end %>
   <%= javascript_include_tag 'subproject_collapse', plugin: 'redmine_subproject_collapse' %>
   <%= stylesheet_link_tag 'subproject_collapse', plugin: 'redmine_subproject_collapse' %>
 <% end %>
