@@ -2,14 +2,14 @@
 
 module RedmineSubprojectCollapse
   DEFAULT_SETTINGS = {
-    'default_state' => 'smart', # smart | collapsed | first_level | expanded
+    'default_state' => 'collapsed', # collapsed | first_level | expanded
     'remember_state' => '1',
     'show_count' => '1',
     'expand_on_filter' => '1',
     'project_colors' => ''
   }.freeze
 
-  STATES = %w[smart collapsed first_level expanded].freeze
+  STATES = %w[collapsed first_level expanded].freeze
 
   class << self
     def settings
@@ -30,7 +30,7 @@ module RedmineSubprojectCollapse
     # Configuration handed to the browser as JSON (see _head.html.erb).
     def client_config(user_id)
       s = settings
-      state = STATES.include?(s['default_state']) ? s['default_state'] : 'smart'
+      state = STATES.include?(s['default_state']) ? s['default_state'] : 'collapsed'
       {
         defaultState: state,
         remember: s['remember_state'] == '1',

@@ -11,6 +11,5 @@ pl:
   subproject_collapse_setting_remember_state: "Zapamiętaj wybór każdego użytkownika (w przeglądarce)"
   subproject_collapse_setting_show_count: "Pokaż liczbę podprojektów przy zwiniętych projektach"
   subproject_collapse_setting_expand_on_filter: "Rozwiń wszystko po zastosowaniu filtra"
-  subproject_collapse_state_smart: "Inteligentny (małe grupy otwarte, duże zwinięte)"
   subproject_collapse_setting_colors: "Stały kolor dla sektora (opcjonalnie)"
   subproject_collapse_setting_colors_hint: "Jedna linia na sektor: identyfikator projektu = odcień (0-360) lub kolor hex. Pozostałe sektory dostają różne kolory automatycznie."

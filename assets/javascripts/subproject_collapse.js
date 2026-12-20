@@ -69,31 +69,13 @@
     return cfg.expandOnFilter && /(^|[?&])(f%5B%5D|f\[\]|name=|search=)/.test(window.location.search);
   }
 
-  function defaultOpen(depth, count) {
+  function defaultOpen(depth) {
     if (filtered()) { return true; }
     switch (cfg.defaultState) {
       case 'expanded': return true;
       case 'first_level': return depth === 0;
-      // smart: small families stay open, big ones start collapsed
-      case 'smart': return count <= (depth === 0 ? 6 : 3);
       default: return false;
     }
-  }
-
-  // how much room a project needs, from its number of descendants / depth
-  function sizeClass(n, levels) {
-    if (n === 0) { return 'leaf'; }
-    if (n > 12 || levels >= 3) { return 'lg'; }
-    return n > 4 ? 'md' : 'sm';
-  }
-  function levelsBelow(ul) {
-    var max = 0;
-    Array.prototype.forEach.call(ul.querySelectorAll('ul.projects'), function (u) {
-      var d = 1, p = u.parentNode;
-      while (p && p !== ul) { if (p.tagName === 'UL') { d++; } p = p.parentNode; }
-      if (d > max) { max = d; }
-    });
-    return max + 1;
   }
 
   function el(tag, cls, text) {
@@ -110,10 +92,6 @@
       var root = document.getElementById('projects-index');
       if (!root || root.getAttribute('data-subproject-collapse') === '1') { return; }
 
-      var topList = null;      // set by layout()
-      var currentCols = 1;
-      var mode = /[?&]sc_layout=flex\b/.test(window.location.search) ? 'flex' : 'grid';
-      var GAP = 18;
       var saved = loadState();
       var useSaved = !filtered();
       var items = [];
@@ -127,10 +105,6 @@
         if (!ul) { leaves.push(head); return; }
 
         li.classList.add('sc-parent');
-        var count = ul.querySelectorAll('li').length;
-        li.setAttribute('data-sc-count', count);
-        li.setAttribute('data-sc-size', sizeClass(count, levelsBelow(ul)));
-        li.setAttribute('data-sc-weight', count >= 8 ? 'big' : (count >= 3 ? 'mid' : 'small'));
         var key = projectKey(li, i);
         var depth = depthOf(li, root);
         var listId = 'sc-list-' + (++uid);
@@ -143,14 +117,15 @@
 
         var badge = null;
         if (cfg.showCount) {
-          badge = el('span', 'sc-count', String(count));
-          badge.title = cfg.labels.count.replace('__COUNT__', count);
+          var n = ul.querySelectorAll('li').length;
+          badge = el('span', 'sc-count', String(n));
+          badge.title = cfg.labels.count.replace('__COUNT__', n);
           // after the project link/name, before the description
           var link = head.querySelector('a');
           if (link && link.parentNode === head) { link.insertAdjacentElement('afterend', badge); } else { head.appendChild(badge); }
         }
 
-        items.push({ li: li, ul: ul, btn: btn, key: key, depth: depth, count: count });
+        items.push({ li: li, ul: ul, btn: btn, key: key, depth: depth });
       });
 
       // each top-level project (sector) gets its own accent colour:
@@ -194,29 +169,6 @@
       // keep names aligned: leaves get a spacer the width of the toggle
       leaves.forEach(function (head) { head.insertBefore(el('span', 'sc-spacer'), head.firstChild); });
 
-      // Place a top-level card in the grid inline (!important) so a theme's own
-      // grid-row / grid-column / justify rules cannot pin cards into one row.
-      function placeCard(li) {
-        if (!topList || li.parentNode !== topList) { return; }
-        var size = li.getAttribute('data-sc-size');
-        var open = li.classList.contains('sc-parent') && !li.classList.contains('sc-collapsed');
-        var span = 1;
-        if (open && size === 'lg') { span = currentCols; }
-        else if (open && size === 'md' && currentCols > 1) { span = 2; }
-        if (mode === 'flex') {
-          // percentage widths: no grid tracks involved
-          var n = currentCols;
-          var basis = span >= n ? '100%'
-            : 'calc(((100% - ' + ((n - 1) * GAP) + 'px) / ' + n + ') * ' + span + ' + ' + ((span - 1) * GAP) + 'px)';
-          li.style.setProperty('flex', '0 0 ' + basis, 'important');
-          li.style.setProperty('width', basis, 'important');
-          li.style.setProperty('max-width', basis, 'important');
-          return;
-        }
-        li.style.setProperty('grid-column', span >= currentCols && size === 'lg' && open ? '1 / -1' : (span > 1 ? 'span ' + span : 'auto'), 'important');
-        li.style.setProperty('grid-row', 'auto', 'important');
-      }
-
       function setOpen(item, open) {
         item.ul.hidden = !open;
         item.li.classList.toggle('sc-collapsed', !open);
@@ -224,7 +176,6 @@
         var label = open ? cfg.labels.collapse : cfg.labels.expand;
         item.btn.setAttribute('aria-label', label);
         item.btn.title = label;
-        placeCard(item.li);
       }
 
       // animate only in response to the user, never on page load
@@ -235,7 +186,7 @@
       items.forEach(function (item) {
         var open = useSaved && Object.prototype.hasOwnProperty.call(saved, item.key)
           ? !!saved[item.key]
-          : defaultOpen(item.depth, item.count);
+          : defaultOpen(item.depth);
         setOpen(item, open);
         item.btn.addEventListener('click', function () {
           motion();
@@ -260,66 +211,6 @@
         bar.appendChild(b);
       });
       root.insertBefore(bar, root.firstChild);
-
-      // ---- layout: measured by script, applied inline with !important so a
-      // theme's own column/flex rules cannot break the grid ------------------
-      topList = root.querySelector('ul.projects.root') || root.querySelector('ul.projects');
-      function imp(node, props) {
-        Object.keys(props).forEach(function (k) { node.style.setProperty(k, props[k], 'important'); });
-      }
-      function layout() {
-        if (!topList) { return; }
-        // the theme may make #projects-index a flex/grid row: stack toolbar and list
-        imp(root, { display: 'block', 'flex-direction': 'column', width: 'auto', 'max-width': 'none' });
-        imp(bar, { display: 'flex', width: '100%', 'max-width': '100%', flex: '0 0 100%', float: 'none', clear: 'both', 'box-sizing': 'border-box' });
-        var holder = topList.parentNode;
-        var w = holder.getBoundingClientRect().width || root.getBoundingClientRect().width || window.innerWidth;
-        var MIN = 330;
-        var cols = Math.max(1, Math.floor((w + GAP) / (MIN + GAP)));
-        currentCols = cols;
-        root.setAttribute('data-sc-cols', cols);
-        if (mode === 'flex') {
-          imp(topList, {
-            display: 'flex', 'flex-wrap': 'wrap', 'flex-direction': 'row', 'align-items': 'flex-start',
-            'justify-content': 'flex-start', 'grid-template-columns': 'none', gap: GAP + 'px',
-            columns: 'auto', 'column-count': 'auto', width: '100%', 'max-width': 'none', height: 'auto',
-            'max-height': 'none', float: 'none', margin: '0', padding: '0', 'box-sizing': 'border-box'
-          });
-        } else imp(topList, {
-          display: 'grid', 'grid-template-columns': 'repeat(' + cols + ', minmax(0, 1fr))',
-          columns: 'auto', 'column-count': 'auto', gap: GAP + 'px', 'align-items': 'start',
-          'grid-auto-flow': 'row dense', 'grid-template-rows': 'none', 'grid-auto-rows': 'auto', 'grid-auto-columns': 'auto', width: '100%', 'max-width': 'none', height: 'auto',
-          'max-height': 'none', float: 'none', margin: '0', padding: '0', 'box-sizing': 'border-box',
-          flex: '0 0 100%', 'inline-size': '100%', 'min-width': '0', 'padding-inline': '0', 'margin-inline': '0', border: '0', position: 'static', transform: 'none', zoom: '1'
-        });
-        Array.prototype.forEach.call(topList.children, function (li) {
-          if (li.tagName !== 'LI') { return; }
-          imp(li, { float: 'none', width: 'auto', 'inline-size': 'auto', 'max-width': 'none', 'max-inline-size': 'none', margin: '0', display: 'block', 'min-width': '0', 'justify-self': 'stretch', 'align-self': 'start', position: 'relative', left: 'auto', right: 'auto', top: 'auto' });
-          placeCard(li);
-        });
-        // cards wide enough for two-column tiles
-        Array.prototype.forEach.call(topList.children, function (li) {
-          if (li.getBoundingClientRect().width >= 600) { li.setAttribute('data-sc-wide', ''); } else { li.removeAttribute('data-sc-wide'); }
-        });
-      }
-      layout();
-      // self-check: if a card is far narrower than its column should be, the grid
-      // is being distorted by something outside our control -> use the flex layout
-      function verifyGrid() {
-        if (mode !== 'grid' || currentCols < 2) { return; }
-        var li = null;
-        Array.prototype.forEach.call(topList.children, function (c) {
-          if (!li && c.tagName === 'LI' && !(c.classList.contains('sc-parent') && !c.classList.contains('sc-collapsed'))) { li = c; }
-        });
-        if (!li) { return; }
-        var expected = (topList.getBoundingClientRect().width - (currentCols - 1) * GAP) / currentCols;
-        if (li.getBoundingClientRect().width < expected * 0.8) { mode = 'flex'; root.setAttribute('data-sc-mode', 'flex'); layout(); }
-      }
-      verifyGrid();
-      if (window.requestAnimationFrame) { window.requestAnimationFrame(verifyGrid); }
-      if (mode === 'flex') { root.setAttribute('data-sc-mode', 'flex'); }
-      if (window.ResizeObserver) { new ResizeObserver(layout).observe(topList.parentNode); }
-      window.addEventListener('resize', layout);
 
       root.setAttribute('data-subproject-collapse', '1');
     } finally {

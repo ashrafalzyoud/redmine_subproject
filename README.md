@@ -17,7 +17,7 @@ Redmine 5.x, 6.x and 7.x. Plain JavaScript, no jQuery dependency. Works in LTR a
 ## Features
 
 * Tidy layout: aligned rows, one indent step with a guide line, expanded cards span the full row (card/grid themes)
-* Smart sizing: layout is decided from the numbers (how many subprojects, how deep) - small groups stay compact, big ones get more room; default state "Smart" opens small groups only
+* A distinct accent colour per sector (top-level project); pin one with the "Fixed colour per sector" setting
 * Per-project toggle button (keyboard accessible, `aria-expanded`)
 * "Expand all" / "Collapse all" buttons
 * Number of nested subprojects shown on collapsed projects
