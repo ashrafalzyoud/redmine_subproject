@@ -1,31 +1,41 @@
-# Redmine Subproject Collapse
+# Redmine Subproject Collapse — Project Portfolio
 
-This plugin lets any user toggle subprojects
+![Plugin version](https://img.shields.io/badge/Redmine_Plugin-v2.0.0-blue) ![Redmine](https://img.shields.io/badge/Redmine-5%20%7C%206%20%7C%207-red)
 
-![Redmine Plugin Version](https://img.shields.io/badge/Redmine_Plugin-v0.2.0-red) ![Redmine Version](https://img.shields.io/badge/Redmine-v5.0.x-blue) ![Language Support](https://img.shields.io/badge/Languages-en,_de,_pl,_fr,_ja-green) ![Version Stage](https://img.shields.io/badge/Stage-release-important)
+A project portfolio integrated with Redmine's projects page, with five layouts for navigating sectors, departments and projects, and permission-aware issue indicators.
 
-The Redmine Subproject Collapse plugin is a Redmine plugin and allows to expand and collapse subprojects.
-
-—
-
-![Redmine Subproject Collapse Usage](https://circle.xmera.de/attachments/download/244/redmine_subproject_collapse_usage.gif)
+[دليل الاستخدام بالعربية](#دليل-الاستخدام-بالعربية)
 
 ## Compatibility
 
-Redmine 5.x, 6.x and 7.x. Plain JavaScript, no jQuery dependency. Works in LTR and RTL (e.g. Arabic) and follows the theme's text color.
+Designed for Redmine 5.x, 6.x and 7.x. Plain JavaScript with no jQuery or external asset dependencies. Supports RTL and LTR. The plugin enhances Redmine's Board view and uses its current project query.
 
 ## Features
 
-* Tidy layout: aligned rows, one indent step with a guide line, expanded cards span the full row (card/grid themes)
-* A distinct accent colour per sector (top-level project); pin one with the "Fixed colour per sector" setting
-* Per-project toggle button (keyboard accessible, `aria-expanded`)
-* "Expand all" / "Collapse all" buttons
-* Number of nested subprojects shown on collapsed projects
-* Remembers each user's open/closed projects (browser localStorage)
-* Everything opens automatically when a filter is applied, so results are never hidden
-* No flash of content and no hidden projects if JavaScript fails
-* Administration > Plugins > Configure: initial state (all collapsed / first level open / all expanded), remember state, show count, open on filter
-* Languages: en, ar, de, fr, pl, ja
+* Five modes: smart sector cards, expandable tree, comparison table, compact sector directory and organizational chart.
+* Consistent sector colors with optional administrator-defined colors.
+* Project totals, subproject counts, open, closed, overdue and due-soon issue indicators, and progress bars.
+* Instant search, project filters, sorting, favorites and quick links to permitted project modules.
+* Expand/collapse controls, a smart initial hierarchy state, browser display preferences, fullscreen where supported, keyboard focus and responsive layouts.
+* Arabic and English portfolio labels. Existing translations remain available for the original controls.
+
+## How the indicators work
+
+| Indicator | Source |
+| --- | --- |
+| Project status | Redmine's native project status (active, closed or archived when visible). |
+| Open / closed issues | The issue status's native open/closed flag. |
+| Overdue issues | Visible open issues whose due date precedes the current user's date. Issues without due dates are not overdue. |
+| Due soon | Visible open issues due today or within the next seven days. |
+| Progress | Average effective Redmine issue done ratio, respecting the configured tracking method. A project with no visible issues has no calculated progress. |
+
+Sector and parent metrics aggregate the visible projects in their hierarchy. Portfolio totals count each visible issue only once. No project custom fields are needed. The overdue issue badge is an independent warning alongside the project status.
+
+## Usage
+
+Open **Projects**, select Redmine's **Board** display option, and choose the portfolio layout. The native project query, project links and permissions determine the available projects and issues. Include closed projects in Redmine's own status filter to display them in the portfolio. Filter and sort the displayed projects using the portfolio toolbar.
+
+Administrators can configure the initial view, hierarchy expansion, stored preferences, issue indicators and sector colors under **Administration → Plugins → Configure**.
 
 ## Installation
 
@@ -35,9 +45,25 @@ git clone https://github.com/ashrafalzyoud/redmine_subproject redmine_subproject
 # restart Redmine; no migration needed
 ```
 
+For an upgrade, replace the contents of `redmine_subproject_collapse` with the new package, keeping the plugin folder name, and restart Redmine. Refresh the plugin assets if your deployment caches them.
+
+## دليل الاستخدام بالعربية
+
+تضيف الإضافة خمس طرق عرض متكاملة لصفحة المشاريع: البطاقات الذكية، العرض الشجري، الجدول، المختصر، والهيكل التنظيمي. افتح صفحة **المشاريع** واختر عرض **اللوحة** الأصلي في Redmine لتظهر الواجهة الجديدة.
+
+* تُحسب نسب الإنجاز من متوسط نسب إنجاز المهام الفعلية في Redmine.
+* تُحسب المهام المتأخرة من المهام المفتوحة التي مضى تاريخ استحقاقها.
+* تظهر المهام القريبة من الاستحقاق إذا كان موعدها اليوم أو خلال الأيام السبعة التالية.
+* يعتمد وضع المشروع على حالة المشروع الأصلية وتظهر المهام المتأخرة كتنبـيه مستقل.
+* تراعي الإضافة صلاحيات كل مستخدم عند عرض البيانات والمؤشرات.
+
+لعرض المشاريع المغلقة اختر حالتها ضمن فلتر المشاريع الأصلي في Redmine.
+
+ضع مجلد `redmine_subproject_collapse` داخل `plugins` في Redmine ثم أعد تشغيل النظام. لا يلزم ترحيل قاعدة البيانات أو إنشاء حقول مخصصة.
+
 ## Changelog
 
-All notable changes to this plugin will be reported in the [changelog](https://circle.xmera.de/projects/redmine-subproject-collapse/repository/redmine_subproject_collapse/entry/CHANGELOG.md).
+See the local [changelog](CHANGELOG.md).
 
 ## Maintainer
 

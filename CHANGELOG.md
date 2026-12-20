@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.0.0 - 2026-12-20
+
+### Added
+
+* Arabic/English project portfolio with smart cards, tree, table, compact directory and organizational chart.
+* Search, project filters, sorting, favorites, display preferences and permission-aware module shortcuts.
+* Native issue status, done-ratio progress and overdue issue indicators, aggregated across the visible project hierarchy.
+* Configurable initial view and metrics, with responsive RTL layout and stable sector colors.
+
+### Changed
+
+* The project board is progressively enhanced and retains the native Redmine project query and permissions.
+
 ## 1.1.1 - 2026-12-20
 
 ### Changed
