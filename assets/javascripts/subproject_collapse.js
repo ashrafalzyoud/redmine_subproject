@@ -16,7 +16,7 @@
     closedIssues: 'Closed issues', fullscreen: 'Fullscreen', exitFullscreen: 'Exit fullscreen',
     myProjects: 'My projects', bookmarked: 'Bookmarked', active: 'Active', closed: 'Closed',
     archived: 'Archived', other: 'Other', filter: 'Filter', sort: 'Sort', naturalOrder: 'Hierarchy',
-    nameAsc: 'Name (A–Z)', nameDesc: 'Name (Z–A)', mostIssues: 'Most open issues', recent: 'Recently updated',
+    mostSubprojects: 'Most subprojects', nameAsc: 'Name (A–Z)', nameDesc: 'Name (Z–A)', mostIssues: 'Most open issues', recent: 'Recently updated',
     totalProjects: 'Projects', mainProjects: 'Main projects', subprojects: 'Subprojects',
     openIssues: 'Open issues', overdueIssues: 'Overdue', project: 'Project', status: 'Status',
     progress: 'Progress', issues: 'Issues', activity: 'Activity', settings: 'Settings',
@@ -28,6 +28,7 @@
   }, cfg.labels || {});
   const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
   const preferenceKey = cfg.storageKey + ':preferences:v2';
+  const stateKey = cfg.storageKey + ':state:v3';
   const views = ['cards', 'tree', 'table', 'compact', 'org'];
   const statuses = ['active', 'closed', 'archived', 'other'];
   let locale = document.documentElement.lang || undefined;
@@ -177,13 +178,13 @@
     const originalListStyle = list.getAttribute('style');
     const originalListRole = list.getAttribute('role');
     const originalRootChildren = Array.from(root.childNodes);
-    const state = readStorage(cfg.storageKey);
+    const state = readStorage(stateKey);
     const preferences = readStorage(preferenceKey);
     const favorites = Object.assign(Object.create(null), preferences.favorites || {});
     const allowFavorites = !!cfg.remember;
     const hasMetrics = cfg.showMetrics !== false && records.some(record => record.total !== null);
     const hasRecent = records.some(record => record.updated > 0);
-    const sortModes = ['naturalOrder', 'nameAsc', 'nameDesc'];
+    const sortModes = ['mostSubprojects', 'naturalOrder', 'nameAsc', 'nameDesc'];
     if (hasMetrics) sortModes.push('mostIssues');
     if (hasRecent) sortModes.push('recent');
     const filters = ['all', 'myProjects', 'bookmarked'];
@@ -192,7 +193,7 @@
     filters.push(...statuses);
     const defaultView = views.includes(cfg.defaultView) ? cfg.defaultView : 'cards';
     let view = views.includes(preferences.view) ? preferences.view : defaultView;
-    let sort = sortModes.includes(preferences.sort) ? preferences.sort : 'naturalOrder';
+    let sort = sortModes.includes(preferences.sortV3) ? preferences.sortV3 : 'mostSubprojects';
     let showDescriptions = preferences.descriptions !== false;
     let showDetails = preferences.details !== false;
     let filter = 'all';
@@ -209,7 +210,7 @@
     const kpiValues = Object.create(null);
 
     function savePreferences() {
-      writeStorage(preferenceKey, { view, sort, descriptions: showDescriptions, details: showDetails, favorites });
+      writeStorage(preferenceKey, { view, sortV3: sort, descriptions: showDescriptions, details: showDetails, favorites });
     }
 
     function defaultOpen(record) {
@@ -225,6 +226,8 @@
       if (sort === 'nameAsc' || sort === 'nameDesc') {
         const direction = sort === 'nameAsc' ? 1 : -1;
         sorted.sort((a, b) => collator.compare(a.name, b.name) * direction || a.index - b.index);
+      } else if (sort === 'mostSubprojects') {
+        sorted.sort((a, b) => (b.descendants - a.descendants) || collator.compare(a.name, b.name) || a.index - b.index);
       } else if (sort === 'mostIssues') {
         sorted.sort((a, b) => (b.open ?? -1) - (a.open ?? -1) || a.index - b.index);
       } else if (sort === 'recent') {
@@ -237,7 +240,7 @@
       root.classList.add('sc-ready');
       record.expanded = open;
       state[record.key] = open;
-      writeStorage(cfg.storageKey, state);
+      writeStorage(stateKey, state);
       updateVisibility();
     }
 
@@ -248,7 +251,7 @@
         record.expanded = open;
         state[record.key] = open;
       });
-      writeStorage(cfg.storageKey, state);
+      writeStorage(stateKey, state);
       updateVisibility();
     }
 
@@ -429,13 +432,15 @@
       return section;
     }
 
-    function control(key, options, current, action) {
+    function control(key, options, current, action, counter) {
       const label = element('label', 'sc-control');
       label.append(element('span', 'sc-control-label', labels[key]));
       const select = element('select', 'sc-select sc-select-' + key);
       options.forEach(option => {
-        const choice = element('option', '', labels[option]);
+        const count = counter ? counter(option) : null;
+        const choice = element('option', '', count === null ? labels[option] : labels[option] + ' (' + formatNumber.format(count) + ')');
         choice.value = option;
+        if (count === 0 && option !== current) choice.disabled = true;
         select.append(choice);
       });
       select.value = current;
@@ -484,6 +489,9 @@
       primary.append(switcher);
       bar.append(primary);
       const controls = element('div', 'sc-controls');
+      const fields = element('div', 'sc-fields');
+      const actionbar = element('div', 'sc-actionbar');
+      const segment = element('div', 'sc-segment');
       const sectorLabel = element('label', 'sc-control');
       sectorLabel.append(element('span', 'sc-control-label', labels.sector));
       sectorSelect = element('select', 'sc-select sc-sector-select');
@@ -497,11 +505,11 @@
       });
       sectorSelect.addEventListener('change', () => { sector = sectorSelect.value; updateVisibility(); });
       sectorLabel.append(sectorSelect);
-      controls.append(sectorLabel);
+      fields.append(sectorLabel);
       const filterControl = control('filter', filters, filter, value => {
         filter = value;
         updateVisibility();
-      });
+      }, option => (option === 'all' ? records.length : records.filter(record => matchesChoice(record, option)).length));
       filterSelect = filterControl.select;
       const sortControl = control('sort', sortModes, sort, value => {
         sort = value;
@@ -510,11 +518,12 @@
         updateVisibility();
       });
       sortSelect = sortControl.select;
-      controls.append(filterControl.label, sortControl.label);
+      fields.append(filterControl.label, sortControl.label);
       expandButton = button('sc-btn sc-btn-expand', labels.expandAll, () => toggleAll(true));
       collapseButton = button('sc-btn sc-btn-collapse', labels.collapseAll, () => toggleAll(false));
-      controls.append(expandButton, collapseButton);
-      const checkboxLabel = element('label', 'sc-descriptions');
+      segment.append(expandButton, collapseButton);
+      actionbar.append(segment);
+      const checkboxLabel = element('label', 'sc-descriptions sc-chip');
       descriptionToggle = element('input');
       descriptionToggle.type = 'checkbox';
       descriptionToggle.checked = showDescriptions;
@@ -524,8 +533,8 @@
         updateVisibility();
       });
       checkboxLabel.append(descriptionToggle, element('span', '', labels.descriptions));
-      controls.append(checkboxLabel);
-      const detailsLabel = element('label', 'sc-descriptions sc-details-label');
+      actionbar.append(checkboxLabel);
+      const detailsLabel = element('label', 'sc-descriptions sc-chip sc-details-label');
       detailsToggle = element('input', 'sc-details-toggle');
       detailsToggle.type = 'checkbox';
       detailsToggle.checked = showDetails;
@@ -535,7 +544,7 @@
         updateVisibility();
       });
       detailsLabel.append(detailsToggle, element('span', '', labels.showDetails));
-      controls.append(detailsLabel);
+      actionbar.append(detailsLabel);
       if (document.fullscreenEnabled && root.requestFullscreen) {
         const fullscreen = button('sc-btn sc-fullscreen', labels.fullscreen, async () => {
           try {
@@ -550,16 +559,16 @@
           fullscreen.textContent = enabled ? labels.exitFullscreen : labels.fullscreen;
           scheduleCards();
         });
-        controls.append(fullscreen);
+        actionbar.append(fullscreen);
       }
-      controls.append(button('sc-btn sc-reset', labels.reset, () => {
+      actionbar.append(button('sc-btn sc-reset', labels.reset, () => {
         filter = 'all';
         sector = 'allSectors';
         sectorSelect.value = sector;
         query = '';
         search.value = '';
         filterSelect.value = filter;
-        sort = 'naturalOrder';
+        sort = 'mostSubprojects';
         sortSelect.value = sort;
         view = defaultView;
         showDescriptions = true;
@@ -570,11 +579,12 @@
           delete state[record.key];
           record.expanded = defaultOpen(record);
         });
-        writeStorage(cfg.storageKey, state);
+        writeStorage(stateKey, state);
         savePreferences();
         applyLayout();
         updateVisibility();
       }));
+      controls.append(fields, actionbar);
       bar.append(controls);
       return bar;
     }
@@ -656,7 +666,7 @@
         const column = open && record.size === 'large' ? '1 / -1' : open && record.size === 'medium' && gridColumns > 1 ? 'span 2' : 'auto';
         important(record.li, { 'grid-column': column, 'grid-row': 'auto', width: 'auto', 'inline-size': 'auto',
           'min-width': '0', 'max-width': 'none', 'max-inline-size': 'none', float: 'none',
-          margin: '0', 'justify-self': 'stretch', 'align-self': 'start', position: 'relative', left: 'auto', right: 'auto', top: 'auto' });
+          margin: '0', 'justify-self': 'stretch', 'align-self': 'stretch', position: 'relative', left: 'auto', right: 'auto', top: 'auto' });
         record.li.toggleAttribute('data-sc-wide', record.li.getBoundingClientRect().width >= 600);
       });
     }
@@ -729,13 +739,17 @@
     function matchesFilter(record) {
       if (sector !== 'allSectors' && sector !== 'sector:' + record.sector.key) return false;
       if (query && !query.split(/\s+/).every(word => record.searchText.includes(word))) return false;
-      switch (filter) {
+      return matchesChoice(record, filter);
+    }
+
+    function matchesChoice(record, choice) {
+      switch (choice) {
         case 'all': return true;
         case 'myProjects': return record.member;
         case 'bookmarked': return record.bookmarked;
         case 'overdueFilter': return record.overdue !== null && record.overdue > 0;
         case 'favorites': return favorites[record.key] === true;
-        default: return record.status === filter;
+        default: return record.status === choice;
       }
     }
 

@@ -13,4 +13,3 @@ de:
   subproject_collapse_setting_expand_on_filter: "Bei aktivem Filter alles aufklappen"
   subproject_collapse_setting_colors: "Feste Farbe je Bereich (optional)"
   subproject_collapse_setting_colors_hint: "Eine Zeile pro Bereich: Projektkennung = Farbton (0-360) oder Hex-Farbe. Die übrigen Bereiche erhalten automatisch verschiedene Farben."
-  subproject_collapse_state_smart: "Intelligent (kleine Gruppen offen, große eingeklappt)"

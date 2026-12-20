@@ -2,7 +2,7 @@
 
 module RedmineSubprojectCollapse
   DEFAULT_SETTINGS = {
-    'default_state' => 'collapsed', # collapsed | first_level | expanded | smart
+    'default_state' => 'collapsed', # collapsed | first_level | expanded
     'default_view' => 'cards',
     'remember_state' => '1',
     'show_count' => '1',
@@ -11,7 +11,7 @@ module RedmineSubprojectCollapse
     'project_colors' => ''
   }.freeze
 
-  STATES = %w[collapsed first_level expanded smart].freeze
+  STATES = %w[collapsed first_level expanded].freeze
   VIEWS = %w[cards tree table compact org].freeze
 
   LABEL_KEYS = {
@@ -23,7 +23,7 @@ module RedmineSubprojectCollapse
     all: :all, myProjects: :my_projects, bookmarked: :bookmarked, active: :active,
     closed: :closed, archived: :archived, other: :other, filter: :filter,
     sort: :sort, naturalOrder: :natural_order, nameAsc: :name_asc, nameDesc: :name_desc,
-    mostIssues: :most_issues, recent: :recent, totalProjects: :total_projects,
+    mostSubprojects: :most_subprojects, mostIssues: :most_issues, recent: :recent, totalProjects: :total_projects,
     mainProjects: :main_projects, subprojects: :subprojects, openIssues: :open_issues,
     overdueIssues: :overdue_issues, project: :project, status: :status, progress: :progress,
     issues: :issues, overview: :overview, activity: :activity, settings: :settings,

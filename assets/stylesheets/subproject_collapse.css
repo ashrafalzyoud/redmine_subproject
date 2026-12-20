@@ -1091,6 +1091,80 @@
 #projects-index.sc-enhanced .sc-content[data-view="cards"] > .sc-root:not(.sc-parent) > .sc-row .sc-project-name > a.project {
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
 }
+/* Toolbar controls: labelled fields on one row, actions as a tidy bar below. */
+#projects-index.sc-enhanced .sc-controls {
+  display: grid;
+  gap: 12px;
+  align-items: stretch;
+}
+#projects-index.sc-enhanced .sc-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 10px;
+}
+#projects-index.sc-enhanced .sc-fields .sc-control {
+  display: grid;
+  gap: 4px;
+  align-items: start;
+  min-inline-size: 0;
+}
+#projects-index.sc-enhanced .sc-control-label { font-size: 12px; font-weight: 600; color: var(--sc-muted); }
+#projects-index.sc-enhanced .sc-fields .sc-control select {
+  inline-size: 100%;
+  min-block-size: 38px;
+  padding: 6px 10px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid var(--sc-line-strong);
+  background-color: var(--sc-panel);
+  cursor: pointer;
+}
+#projects-index.sc-enhanced .sc-fields .sc-control select:focus-visible,
+#projects-index.sc-enhanced .sc-btn:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 1px; }
+#projects-index.sc-enhanced .sc-actionbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+#projects-index.sc-enhanced .sc-segment {
+  display: inline-flex;
+  border: 1px solid var(--sc-line-strong);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--sc-surface);
+}
+#projects-index.sc-enhanced .sc-segment .sc-btn {
+  min-block-size: 36px;
+  border: 0;
+  border-radius: 0;
+  padding-inline: 14px;
+}
+#projects-index.sc-enhanced .sc-segment .sc-btn + .sc-btn { border-inline-start: 1px solid var(--sc-line); }
+#projects-index.sc-enhanced .sc-actionbar .sc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--sc-line-strong);
+  border-radius: 999px;
+  background: var(--sc-surface);
+  color: var(--sc-text);
+  font-size: 13px;
+  cursor: pointer;
+}
+#projects-index.sc-enhanced .sc-actionbar .sc-chip:has(input:checked) {
+  background: var(--sc-sector-tint, var(--sc-hover));
+  border-color: var(--sc-accent);
+}
+#projects-index.sc-enhanced .sc-actionbar .sc-btn { min-block-size: 36px; border-radius: 8px; border-color: var(--sc-line-strong); }
+#projects-index.sc-enhanced .sc-actionbar .sc-fullscreen { margin-inline-start: auto; }
+#projects-index.sc-enhanced .sc-actionbar .sc-reset { margin-inline-start: 0; }
+#projects-index.sc-enhanced .sc-actionbar .sc-fullscreen + .sc-reset { margin-inline-start: 0; }
+#projects-index.sc-enhanced .sc-actionbar:not(:has(.sc-fullscreen)) .sc-reset { margin-inline-start: auto; }
+
+
 /* Uniform tiles: every collapsed card / first-level tile gets the same minimum
    height, titles are clamped, and the metric strip sits at the bottom. */
 #projects-index.sc-enhanced ul.projects.sc-content[data-view="cards"] { align-items: stretch; }
