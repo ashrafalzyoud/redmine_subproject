@@ -1057,6 +1057,36 @@
   #projects-index.sc-enhanced ul.projects.sc-content[data-view="tree"] ul.projects.sc-children { margin-inline-start: 6px; padding-inline-start: 8px; }
 }
 
+/* The reduced-detail view removes the entire project summary, keeping the
+   project name, hierarchy, descriptions preference, and portfolio-level KPIs. */
+#projects-index.sc-enhanced.sc-hide-details :is(.sc-rollup, .sc-status, .sc-progress, .sc-project-meta, .sc-actions,
+  .sc-tree-col-status, .sc-tree-col-progress, .sc-tree-col-issues, .sc-tree-col-actions,
+  .sc-table-col-status, .sc-table-col-progress, .sc-table-col-issues, .sc-table-col-actions) {
+  display: none !important;
+}
+#projects-index.sc-enhanced.sc-hide-details[data-view="tree"] .sc-tree-head,
+#projects-index.sc-enhanced.sc-hide-details ul.projects.sc-content[data-view="tree"] .sc-project > .sc-row,
+#projects-index.sc-enhanced.sc-hide-details ul.projects.sc-content[data-view="cards"] .sc-project > .sc-row,
+#projects-index.sc-enhanced.sc-hide-details ul.projects.sc-content[data-view="cards"] .sc-children .sc-children > .sc-project > .sc-row {
+  grid-template-columns: minmax(0, 1fr);
+}
+#projects-index.sc-enhanced.sc-hide-details .sc-content:is([data-view="tree"], [data-view="cards"]) .sc-project-main {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+#projects-index.sc-enhanced.sc-hide-details[data-view="table"] {
+  --sc-columns: minmax(10rem, 2.4fr) minmax(6rem, 1.2fr) minmax(5.5rem, .9fr);
+}
+#projects-index.sc-enhanced.sc-hide-details[data-view="table"].sc-no-metrics {
+  --sc-columns: minmax(10rem, 2.4fr) minmax(6rem, 1.2fr) minmax(5.5rem, .9fr);
+}
+#projects-index.sc-enhanced.sc-hide-details .sc-content[data-view="table"] .sc-updated { grid-column: 3; }
+@container (max-width: 960px) {
+  #projects-index.sc-enhanced.sc-hide-details[data-view="table"] :is(.sc-table-head, ul.projects.sc-content[data-view="table"]) {
+    min-inline-size: 410px;
+  }
+}
+
 #projects-index.sc-enhanced:fullscreen { padding: 20px; border-radius: 0; margin: 0; overflow: auto; }
 #projects-index.sc-enhanced .sc-fullscreen { margin-inline-start: auto; }
 

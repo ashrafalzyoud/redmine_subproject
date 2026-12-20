@@ -1,6 +1,6 @@
 # Redmine Subproject Collapse — Project Portfolio
 
-![Plugin version](https://img.shields.io/badge/Redmine_Plugin-v2.0.0-blue) ![Redmine](https://img.shields.io/badge/Redmine-5%20%7C%206%20%7C%207-red)
+![Plugin version](https://img.shields.io/badge/Redmine_Plugin-v2.0.1-blue) ![Redmine](https://img.shields.io/badge/Redmine-5%20%7C%206%20%7C%207-red)
 
 A project portfolio integrated with Redmine's projects page, with five layouts for navigating sectors, departments and projects, and permission-aware issue indicators.
 
@@ -37,6 +37,8 @@ Open **Projects**, select Redmine's **Board** display option, and choose the por
 
 Administrators can configure the initial view, hierarchy expansion, stored preferences, issue indicators and sector colors under **Administration → Plugins → Configure**.
 
+Use the **Project details** checkbox to show or hide per-project rollups, status, progress, issue counts, module shortcuts and favorites. The portfolio summary and project navigation stay available. The choice is remembered when browser preferences are enabled.
+
 ## Installation
 
 ```shell
@@ -56,6 +58,7 @@ For an upgrade, replace the contents of `redmine_subproject_collapse` with the n
 * تظهر المهام القريبة من الاستحقاق إذا كان موعدها اليوم أو خلال الأيام السبعة التالية.
 * يعتمد وضع المشروع على حالة المشروع الأصلية وتظهر المهام المتأخرة كتنبـيه مستقل.
 * تراعي الإضافة صلاحيات كل مستخدم عند عرض البيانات والمؤشرات.
+* خيار «تفاصيل المشاريع» لإظهار أو إخفاء ملخص المشروع وحالته ونسبة إنجازه وأعداد مهامه وروابطه والمفضلة.
 
 لعرض المشاريع المغلقة اختر حالتها ضمن فلتر المشاريع الأصلي في Redmine.
 
