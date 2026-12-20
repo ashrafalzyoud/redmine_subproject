@@ -34,7 +34,7 @@ module RedmineSubprojectCollapse
     portfolio: :portfolio, zoomIn: :zoom_in, zoomOut: :zoom_out, fit: :fit,
     details: :details, done: :done, actions: :actions, directIssues: :direct_issues,
     rootProject: :root_project, updated: :updated, closedIssues: :closed_issues,
-    fullscreen: :fullscreen, exitFullscreen: :exit_fullscreen
+    fullscreen: :fullscreen, exitFullscreen: :exit_fullscreen, showDetails: :show_details
   }.freeze
 
   class << self

@@ -22,7 +22,7 @@
     progress: 'Progress', issues: 'Issues', activity: 'Activity', settings: 'Settings',
     favorite: 'Add to favorites', unfavorite: 'Remove from favorites', favorites: 'Favorites',
     empty: 'No projects match your filters.', showing: '__SHOWN__ of __TOTAL__ projects',
-    descriptions: 'Descriptions', expandAll: 'Expand all', collapseAll: 'Collapse all',
+    descriptions: 'Descriptions', showDetails: 'Project details', expandAll: 'Expand all', collapseAll: 'Collapse all',
     expand: 'Show subprojects', collapse: 'Hide subprojects', count: 'Subprojects: __COUNT__',
     totalIssues: 'Total issues', noMetrics: 'No visible issues', reset: 'Reset'
   }, cfg.labels || {});
@@ -194,6 +194,7 @@
     let view = views.includes(preferences.view) ? preferences.view : defaultView;
     let sort = sortModes.includes(preferences.sort) ? preferences.sort : 'naturalOrder';
     let showDescriptions = preferences.descriptions !== false;
+    let showDetails = preferences.details !== false;
     let filter = 'all';
     let sector = 'allSectors';
     let query = '';
@@ -201,14 +202,14 @@
     let frame = null;
     let gridColumns = 1;
     const initialExpanded = serverFiltered();
-    let dashboard, toolbar, results, display, tableHead, treeHead, empty, search, filterSelect, sectorSelect, sortSelect, descriptionToggle;
+    let dashboard, toolbar, results, display, tableHead, treeHead, empty, search, filterSelect, sectorSelect, sortSelect, descriptionToggle, detailsToggle;
     let chartTools, chartRoot, chartViewport, chartCanvas, zoomValue, clearButton, resizeObserver;
     let expandButton, collapseButton;
     const viewButtons = Object.create(null);
     const kpiValues = Object.create(null);
 
     function savePreferences() {
-      writeStorage(preferenceKey, { view, sort, descriptions: showDescriptions, favorites });
+      writeStorage(preferenceKey, { view, sort, descriptions: showDescriptions, details: showDetails, favorites });
     }
 
     function defaultOpen(record) {
@@ -400,6 +401,9 @@
         actions.append(record.favoriteButton);
       }
       head.append(actions);
+      record.statusCell = status;
+      record.metricsCell = metrics;
+      record.actionsCell = actions;
       record.tableCells = [main, sectorCell, status, progress, metrics, updatedCell, actions];
     }
 
@@ -521,6 +525,17 @@
       });
       checkboxLabel.append(descriptionToggle, element('span', '', labels.descriptions));
       controls.append(checkboxLabel);
+      const detailsLabel = element('label', 'sc-descriptions sc-details-label');
+      detailsToggle = element('input', 'sc-details-toggle');
+      detailsToggle.type = 'checkbox';
+      detailsToggle.checked = showDetails;
+      detailsToggle.addEventListener('change', () => {
+        showDetails = detailsToggle.checked;
+        savePreferences();
+        updateVisibility();
+      });
+      detailsLabel.append(detailsToggle, element('span', '', labels.showDetails));
+      controls.append(detailsLabel);
       if (document.fullscreenEnabled && root.requestFullscreen) {
         const fullscreen = button('sc-btn sc-fullscreen', labels.fullscreen, async () => {
           try {
@@ -549,6 +564,8 @@
         view = defaultView;
         showDescriptions = true;
         descriptionToggle.checked = true;
+        showDetails = true;
+        detailsToggle.checked = true;
         records.forEach(record => {
           delete state[record.key];
           record.expanded = defaultOpen(record);
@@ -757,7 +774,7 @@
       record.overdueMetric.classList.toggle('sc-has-overdue', value.overdue > 0);
       record.nearDueMetric.classList.toggle('sc-has-near-due', value.nearDue > 0);
       if (record.rollup) {
-        record.rollup.hidden = !hierarchical();
+        record.rollup.hidden = !hierarchical() || !showDetails;
         record.rollupCount.textContent = replaceTemplate(labels.projectsCount, { count: formatNumber.format(projects) });
         record.rollupProgress.textContent = value.known ? labels.totalIssues + ': ' + formatNumber.format(value.total) : '';
       }
@@ -832,6 +849,19 @@
       expandButton.disabled = activeFilter || !records.some(record => record.children.length && !record.expanded);
       collapseButton.disabled = activeFilter || !records.some(record => record.children.length && record.expanded);
       root.classList.toggle('sc-hide-descriptions', !showDescriptions);
+      root.classList.toggle('sc-hide-details', !showDetails);
+      [tableHead, treeHead].forEach(heading => {
+        const prefix = heading === tableHead ? '.sc-table-col-' : '.sc-tree-col-';
+        ['status', 'progress', 'issues', 'actions'].forEach(key => {
+          heading.querySelector(prefix + key).hidden = !showDetails || (!hasMetrics && (key === 'progress' || key === 'issues'));
+        });
+      });
+      records.forEach(record => {
+        record.statusCell.hidden = !showDetails;
+        record.progressCell.hidden = !showDetails || !hasMetrics;
+        record.metricsCell.hidden = !showDetails || !hasMetrics;
+        record.actionsCell.hidden = !showDetails;
+      });
       clearButton.hidden = !search.value;
       updateMetrics(matchSet);
       summarize(matches);
