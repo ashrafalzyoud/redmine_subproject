@@ -233,6 +233,38 @@
       });
       root.insertBefore(bar, root.firstChild);
 
+      // ---- layout: measured by script, applied inline with !important so a
+      // theme's own column/flex rules cannot break the grid ------------------
+      var topList = root.querySelector('ul.projects.root') || root.querySelector('ul.projects');
+      function imp(node, props) {
+        Object.keys(props).forEach(function (k) { node.style.setProperty(k, props[k], 'important'); });
+      }
+      function layout() {
+        if (!topList) { return; }
+        var holder = topList.parentNode;
+        var w = holder.getBoundingClientRect().width || root.getBoundingClientRect().width || window.innerWidth;
+        var GAP = 18, MIN = 330;
+        var cols = Math.max(1, Math.floor((w + GAP) / (MIN + GAP)));
+        root.setAttribute('data-sc-cols', cols);
+        imp(topList, {
+          display: 'grid', 'grid-template-columns': 'repeat(' + cols + ', minmax(0, 1fr))',
+          columns: 'auto', 'column-count': 'auto', gap: GAP + 'px', 'align-items': 'start',
+          'grid-auto-flow': 'row dense', width: '100%', 'max-width': 'none', height: 'auto',
+          'max-height': 'none', float: 'none', margin: '0', padding: '0', 'box-sizing': 'border-box'
+        });
+        Array.prototype.forEach.call(topList.children, function (li) {
+          if (li.tagName !== 'LI') { return; }
+          imp(li, { float: 'none', width: 'auto', 'max-width': 'none', margin: '0', display: 'block', 'min-width': '0' });
+        });
+        // cards wide enough for two-column tiles
+        Array.prototype.forEach.call(topList.children, function (li) {
+          if (li.getBoundingClientRect().width >= 600) { li.setAttribute('data-sc-wide', ''); } else { li.removeAttribute('data-sc-wide'); }
+        });
+      }
+      layout();
+      if (window.ResizeObserver) { new ResizeObserver(layout).observe(topList.parentNode); }
+      window.addEventListener('resize', layout);
+
       root.setAttribute('data-subproject-collapse', '1');
     } finally {
       html.classList.remove(PENDING);

@@ -1,16 +1,16 @@
 /* ==========================================================================
    Redmine Subproject Collapse – layout & look
-   Scoped to #projects-index. Overrides theme card/column rules on purpose
+   Scoped to #projects-index#projects-index. Overrides theme card/column rules on purpose
    (!important where themes use columns, floats or fixed widths).
    Accent colour per top-level project: --sc-hue (set by the script).
    ========================================================================== */
 
 /* No flash: nested lists hidden only until the script has run. */
-html.subproject-collapse-pending #projects-index li > ul.projects { display: none; }
-#projects-index ul.projects[hidden] { display: none !important; }
+html.subproject-collapse-pending #projects-index#projects-index li > ul.projects { display: none; }
+#projects-index#projects-index ul.projects[hidden] { display: none !important; }
 
-#projects-index,
-#projects-index li.sc-root {
+#projects-index#projects-index,
+#projects-index#projects-index li.sc-root {
   --sc-hue: 212;
   --sc-ink: hsl(var(--sc-hue) 45% 22%);
   --sc-accent: hsl(var(--sc-hue) 62% 44%);
@@ -19,35 +19,52 @@ html.subproject-collapse-pending #projects-index li > ul.projects { display: non
   --sc-line: hsl(var(--sc-hue) 40% 84%);
 }
 
-/* ---------- toolbar ---------- */
-#projects-index .sc-toolbar {
-  display: inline-flex;
-  margin: 0 0 18px;
-  padding: 3px;
-  gap: 2px;
-  border-radius: 999px;
-  background: rgba(127, 127, 127, 0.14);
+/* ---------- toolbar: expand/collapse all on its own row ---------- */
+#projects-index#projects-index .sc-toolbar {
+  display: flex !important;
+  clear: both;
+  float: none !important;
+  width: 100%;
+  box-sizing: border-box;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 22px;
+  padding: 0;
+  background: none;
 }
-#projects-index .sc-btn {
+#projects-index#projects-index .sc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   cursor: pointer;
   font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 6px 18px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: inherit;
-  opacity: 0.8;
-  transition: background 0.15s, opacity 0.15s, box-shadow 0.15s;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 13px 30px;
+  border: 2px solid rgba(100, 116, 139, 0.35);
+  border-radius: 12px;
+  background: #fff;
+  color: #1e3a5f;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
-#projects-index .sc-btn:hover { opacity: 1; background: rgba(255, 255, 255, 0.85); box-shadow: 0 1px 3px rgba(16, 24, 40, 0.15); }
-#projects-index .sc-btn:focus-visible { outline: 2px solid #3b82f6; outline-offset: 1px; }
+#projects-index#projects-index .sc-btn::before { font-size: 18px; line-height: 1; }
+#projects-index#projects-index .sc-btn-expand::before { content: "\25BE"; }   /* ▾ */
+#projects-index#projects-index .sc-btn-collapse::before { content: "\25B4"; } /* ▴ */
+#projects-index#projects-index .sc-btn:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.18);
+  transform: translateY(-1px);
+}
+#projects-index#projects-index .sc-btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
 
 /* ---------- top-level container: a real responsive grid ---------- */
-#projects-index ul.projects.root {
+#projects-index#projects-index ul.projects.root {
   display: grid !important;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)) !important;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)) !important;
   columns: auto !important;
   column-count: auto !important;
   gap: 18px !important;
@@ -58,7 +75,7 @@ html.subproject-collapse-pending #projects-index li > ul.projects { display: non
 }
 
 /* ---------- top-level cards ---------- */
-#projects-index ul.projects.root > li.root {
+#projects-index#projects-index ul.projects.root > li.root {
   position: relative;
   float: none !important;
   width: auto !important;
@@ -75,40 +92,34 @@ html.subproject-collapse-pending #projects-index li > ul.projects { display: non
   break-inside: avoid;
   transition: box-shadow 0.2s, transform 0.2s;
 }
-#projects-index ul.projects.root > li.root:hover {
+#projects-index#projects-index ul.projects.root > li.root:hover {
   transform: translateY(-2px);
   box-shadow: 0 2px 4px rgba(16, 24, 40, 0.06), 0 14px 30px rgba(16, 24, 40, 0.12) !important;
 }
 /* ---- data-driven placement --------------------------------------------
    The script measures each project (data-sc-size from its number of
-   descendants and depth) so an opened card takes only the room it needs:
+   descendants and depth) and the page (data-sc-cols), so an opened card
+   takes only the room it needs:
      sm  (1-4)            : stays in its column
-     md  (5-12)           : two columns wide
-     lg  (13+ / 3 levels) : the full row
-   Wide spans only when the page is wide enough; dense packing fills holes. */
-#projects-index { container-type: inline-size; }
-#projects-index ul.projects.root > li.root { container-type: inline-size; }
-#projects-index ul.projects.root > li.root[data-sc-size="lg"]:not(.sc-collapsed) { grid-column: 1 / -1; }
-@container (min-width: 720px) {
-  #projects-index ul.projects.root { grid-auto-flow: dense; }
-  #projects-index ul.projects.root > li.root[data-sc-size="md"]:not(.sc-collapsed) { grid-column: span 2; }
-}
-/* collapsed cards: a bigger family gets a stronger count pill */
-#projects-index li[data-sc-weight="mid"] > div .sc-count { background: var(--sc-accent); color: #fff; opacity: 0.85; }
-#projects-index li[data-sc-weight="big"] > div .sc-count { background: var(--sc-accent); color: #fff; }
+     md  (5-12)           : two columns wide (when the page has 2+ columns)
+     lg  (13+ / 3 levels) : the full row                                  */
+#projects-index#projects-index ul.projects.root > li.root[data-sc-size="lg"]:not(.sc-collapsed) { grid-column: 1 / -1; }
+#projects-index#projects-index:not([data-sc-cols="1"]) ul.projects.root > li.root[data-sc-size="md"]:not(.sc-collapsed) { grid-column: span 2; }
 
-/* a heavy tile (8+ descendants) gets two columns and a two-column tree */
-@container (min-width: 600px) {
-  #projects-index ul.projects.root > li.root > ul.projects > li[data-sc-weight="big"]:not(.sc-collapsed) { grid-column: span 2; }
-  #projects-index ul.projects.root > li.root > ul.projects > li[data-sc-weight="big"]:not(.sc-collapsed) > ul.projects {
-    column-count: 2;
-    column-gap: 18px;
-  }
-  #projects-index ul.projects.root > li.root > ul.projects > li[data-sc-weight="big"] > ul.projects > li { break-inside: avoid; }
+/* collapsed cards: a bigger family gets a stronger count pill */
+#projects-index#projects-index li[data-sc-weight="mid"] > div .sc-count { background: var(--sc-accent); color: #fff; opacity: 0.85; }
+#projects-index#projects-index li[data-sc-weight="big"] > div .sc-count { background: var(--sc-accent); color: #fff; }
+
+/* a heavy tile (8+ descendants) in a wide card gets two columns and a two-column tree */
+#projects-index#projects-index ul.projects.root > li.root[data-sc-wide] > ul.projects > li[data-sc-weight="big"]:not(.sc-collapsed) { grid-column: span 2; }
+#projects-index#projects-index ul.projects.root > li.root[data-sc-wide] > ul.projects > li[data-sc-weight="big"]:not(.sc-collapsed) > ul.projects {
+  column-count: 2;
+  column-gap: 18px;
 }
+#projects-index#projects-index ul.projects.root > li.root[data-sc-wide] > ul.projects > li[data-sc-weight="big"] > ul.projects > li { break-inside: avoid; }
 
 /* ---------- every row ---------- */
-#projects-index ul.projects li > div {
+#projects-index#projects-index ul.projects li > div {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -119,11 +130,11 @@ html.subproject-collapse-pending #projects-index li > ul.projects { display: non
   border: 0;
   --sc-t: 22px;
 }
-#projects-index ul.projects.root > li.root > div { --sc-t: 28px; min-block-size: 30px; }
-#projects-index ul.projects li > div > a:not(.sc-toggle) { min-width: 0; }
-#projects-index ul.projects.root > li.root > div > a:first-of-type { font-size: 16px; font-weight: 700; }
-#projects-index ul.projects li > div > .description,
-#projects-index ul.projects li > div > .wiki {
+#projects-index#projects-index ul.projects.root > li.root > div { --sc-t: 28px; min-block-size: 30px; }
+#projects-index#projects-index ul.projects li > div > a:not(.sc-toggle) { min-width: 0; }
+#projects-index#projects-index ul.projects.root > li.root > div > a:first-of-type { font-size: 16px; font-weight: 700; }
+#projects-index#projects-index ul.projects li > div > .description,
+#projects-index#projects-index ul.projects li > div > .wiki {
   flex: 1 1 100%;
   margin-inline-start: calc(var(--sc-t) + 8px);
   font-size: 12.5px;
@@ -131,13 +142,13 @@ html.subproject-collapse-pending #projects-index li > ul.projects { display: non
 }
 
 /* ---------- nested levels ---------- */
-#projects-index ul.projects ul.projects {
+#projects-index#projects-index ul.projects ul.projects {
   list-style: none;
   margin: 10px 0 0 !important;
   padding: 0 !important;
   border: 0 !important;
 }
-#projects-index ul.projects ul.projects > li {
+#projects-index#projects-index ul.projects ul.projects > li {
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
@@ -148,49 +159,49 @@ html.subproject-collapse-pending #projects-index li > ul.projects { display: non
 }
 
 /* level 1 (inside an opened card): tiles in a grid */
-#projects-index ul.projects.root > li.root > ul.projects {
+#projects-index#projects-index ul.projects.root > li.root > ul.projects {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
   gap: 12px;
   align-items: start;
 }
-#projects-index ul.projects.root > li.root > ul.projects > li {
+#projects-index#projects-index ul.projects.root > li.root > ul.projects > li {
   padding: 8px 10px 10px !important;
   border: 1px solid var(--sc-line) !important;
   border-radius: 10px !important;
   background: #fff !important;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
-#projects-index ul.projects.root > li.root > ul.projects > li:hover {
+#projects-index#projects-index ul.projects.root > li.root > ul.projects > li:hover {
   border-color: var(--sc-accent) !important;
   box-shadow: 0 4px 14px rgba(16, 24, 40, 0.08) !important;
 }
-#projects-index ul.projects.root > li.root > ul.projects > li > div > a:first-of-type { font-weight: 600; font-size: 14px; }
+#projects-index#projects-index ul.projects.root > li.root > ul.projects > li > div > a:first-of-type { font-weight: 600; font-size: 14px; }
 
 /* level 2+ : compact tree with a guide line */
-#projects-index ul.projects.root > li.root > ul.projects > li > ul.projects,
-#projects-index ul.projects ul.projects ul.projects {
+#projects-index#projects-index ul.projects.root > li.root > ul.projects > li > ul.projects,
+#projects-index#projects-index ul.projects ul.projects ul.projects {
   display: block;
   margin-block-start: 6px !important;
   margin-inline-start: 10px !important;
   padding-inline-start: 12px !important;
   border-inline-start: 2px solid var(--sc-tint-2) !important;
 }
-#projects-index ul.projects ul.projects ul.projects > li > div {
+#projects-index#projects-index ul.projects ul.projects ul.projects > li > div {
   padding: 4px 6px;
   border-radius: 6px;
 }
-#projects-index ul.projects ul.projects ul.projects > li > div:hover { background: var(--sc-tint); }
+#projects-index#projects-index ul.projects ul.projects ul.projects > li > div:hover { background: var(--sc-tint); }
 
 /* ---------- toggle button + spacer ---------- */
-#projects-index .sc-toggle,
-#projects-index .sc-spacer {
+#projects-index#projects-index .sc-toggle,
+#projects-index#projects-index .sc-spacer {
   flex: 0 0 auto;
   inline-size: var(--sc-t, 22px);
   block-size: var(--sc-t, 22px);
   box-sizing: border-box;
 }
-#projects-index .sc-toggle {
+#projects-index#projects-index .sc-toggle {
   position: relative;
   padding: 0;
   margin: 0;
@@ -201,9 +212,9 @@ html.subproject-collapse-pending #projects-index li > ul.projects { display: non
   cursor: pointer;
   transition: background 0.15s, transform 0.15s;
 }
-#projects-index .sc-toggle:hover { background: var(--sc-accent); color: #fff; transform: scale(1.08); }
-#projects-index .sc-toggle:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
-#projects-index .sc-toggle::before {
+#projects-index#projects-index .sc-toggle:hover { background: var(--sc-accent); color: #fff; transform: scale(1.08); }
+#projects-index#projects-index .sc-toggle:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+#projects-index#projects-index .sc-toggle::before {
   content: "";
   position: absolute;
   top: 50%;
@@ -216,12 +227,12 @@ html.subproject-collapse-pending #projects-index li > ul.projects { display: non
   transform: translate(-50%, -68%) rotate(45deg); /* open: down */
   transition: transform 0.2s ease;
 }
-#projects-index .sc-toggle[aria-expanded="false"]::before { transform: translate(-70%, -50%) rotate(-45deg); } /* LTR: right */
-.rtl #projects-index .sc-toggle[aria-expanded="false"]::before,
-#projects-index:dir(rtl) .sc-toggle[aria-expanded="false"]::before { transform: translate(-30%, -50%) rotate(135deg); } /* RTL: left */
+#projects-index#projects-index .sc-toggle[aria-expanded="false"]::before { transform: translate(-70%, -50%) rotate(-45deg); } /* LTR: right */
+.rtl #projects-index#projects-index .sc-toggle[aria-expanded="false"]::before,
+#projects-index#projects-index:dir(rtl) .sc-toggle[aria-expanded="false"]::before { transform: translate(-30%, -50%) rotate(135deg); } /* RTL: left */
 
 /* ---------- count pill ---------- */
-#projects-index .sc-count {
+#projects-index#projects-index .sc-count {
   display: none;
   padding: 1px 9px;
   font-size: 11.5px;
@@ -231,12 +242,12 @@ html.subproject-collapse-pending #projects-index li > ul.projects { display: non
   background: var(--sc-tint-2);
   color: var(--sc-ink);
 }
-#projects-index li.sc-collapsed > div .sc-count { display: inline-block; }
+#projects-index#projects-index li.sc-collapsed > div .sc-count { display: inline-block; }
 
 /* ---------- motion ---------- */
-#projects-index.sc-ready li.root > ul.projects:not([hidden]),
-#projects-index.sc-ready ul.projects ul.projects:not([hidden]) { animation: sc-in 0.22s ease both; }
+#projects-index#projects-index.sc-ready li.root > ul.projects:not([hidden]),
+#projects-index#projects-index.sc-ready ul.projects ul.projects:not([hidden]) { animation: sc-in 0.22s ease both; }
 @keyframes sc-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
-  #projects-index * { animation: none !important; transition: none !important; }
+  #projects-index#projects-index * { animation: none !important; transition: none !important; }
 }

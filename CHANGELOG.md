@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.4.0 - 2026-12-20
+
+### Fixed
+
+* Broken column widths / squeezed cards on themes with their own column rules: the grid is now measured by the script (equal columns) and applied inline with `!important`; CSS container queries removed
+
+### Changed
+
+* Expand all / Collapse all: own full-width row, bigger buttons with arrows
+* Selectors use a doubled id so theme rules cannot outrank the plugin
+
 ## 1.3.0 - 2026-12-20
 
 ### Added
