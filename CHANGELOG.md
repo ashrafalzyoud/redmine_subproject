@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.5.0 - 2026-12-20
+
+### Added
+
+* Self-checking layout: after laying out the grid the script measures a card; if it is far narrower than its column should be (something distorts the grid), it switches to a flex layout with percentage widths (`data-sc-mode="flex"`)
+* `?sc_layout=flex` in the URL forces the flex layout (manual escape hatch / testing)
+
 ## 1.4.3 - 2026-12-20
 
 ### Fixed

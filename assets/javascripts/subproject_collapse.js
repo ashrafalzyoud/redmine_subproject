@@ -112,6 +112,8 @@
 
       var topList = null;      // set by layout()
       var currentCols = 1;
+      var mode = /[?&]sc_layout=flex\b/.test(window.location.search) ? 'flex' : 'grid';
+      var GAP = 18;
       var saved = loadState();
       var useSaved = !filtered();
       var items = [];
@@ -198,10 +200,20 @@
         if (!topList || li.parentNode !== topList) { return; }
         var size = li.getAttribute('data-sc-size');
         var open = li.classList.contains('sc-parent') && !li.classList.contains('sc-collapsed');
-        var col = 'auto';
-        if (open && size === 'lg') { col = '1 / -1'; }
-        else if (open && size === 'md' && currentCols > 1) { col = 'span 2'; }
-        li.style.setProperty('grid-column', col, 'important');
+        var span = 1;
+        if (open && size === 'lg') { span = currentCols; }
+        else if (open && size === 'md' && currentCols > 1) { span = 2; }
+        if (mode === 'flex') {
+          // percentage widths: no grid tracks involved
+          var n = currentCols;
+          var basis = span >= n ? '100%'
+            : 'calc(((100% - ' + ((n - 1) * GAP) + 'px) / ' + n + ') * ' + span + ' + ' + ((span - 1) * GAP) + 'px)';
+          li.style.setProperty('flex', '0 0 ' + basis, 'important');
+          li.style.setProperty('width', basis, 'important');
+          li.style.setProperty('max-width', basis, 'important');
+          return;
+        }
+        li.style.setProperty('grid-column', span >= currentCols && size === 'lg' && open ? '1 / -1' : (span > 1 ? 'span ' + span : 'auto'), 'important');
         li.style.setProperty('grid-row', 'auto', 'important');
       }
 
@@ -262,11 +274,18 @@
         imp(bar, { display: 'flex', width: '100%', 'max-width': '100%', flex: '0 0 100%', float: 'none', clear: 'both', 'box-sizing': 'border-box' });
         var holder = topList.parentNode;
         var w = holder.getBoundingClientRect().width || root.getBoundingClientRect().width || window.innerWidth;
-        var GAP = 18, MIN = 330;
+        var MIN = 330;
         var cols = Math.max(1, Math.floor((w + GAP) / (MIN + GAP)));
         currentCols = cols;
         root.setAttribute('data-sc-cols', cols);
-        imp(topList, {
+        if (mode === 'flex') {
+          imp(topList, {
+            display: 'flex', 'flex-wrap': 'wrap', 'flex-direction': 'row', 'align-items': 'flex-start',
+            'justify-content': 'flex-start', 'grid-template-columns': 'none', gap: GAP + 'px',
+            columns: 'auto', 'column-count': 'auto', width: '100%', 'max-width': 'none', height: 'auto',
+            'max-height': 'none', float: 'none', margin: '0', padding: '0', 'box-sizing': 'border-box'
+          });
+        } else imp(topList, {
           display: 'grid', 'grid-template-columns': 'repeat(' + cols + ', minmax(0, 1fr))',
           columns: 'auto', 'column-count': 'auto', gap: GAP + 'px', 'align-items': 'start',
           'grid-auto-flow': 'row dense', 'grid-template-rows': 'none', 'grid-auto-rows': 'auto', 'grid-auto-columns': 'auto', width: '100%', 'max-width': 'none', height: 'auto',
@@ -284,6 +303,21 @@
         });
       }
       layout();
+      // self-check: if a card is far narrower than its column should be, the grid
+      // is being distorted by something outside our control -> use the flex layout
+      function verifyGrid() {
+        if (mode !== 'grid' || currentCols < 2) { return; }
+        var li = null;
+        Array.prototype.forEach.call(topList.children, function (c) {
+          if (!li && c.tagName === 'LI' && !(c.classList.contains('sc-parent') && !c.classList.contains('sc-collapsed'))) { li = c; }
+        });
+        if (!li) { return; }
+        var expected = (topList.getBoundingClientRect().width - (currentCols - 1) * GAP) / currentCols;
+        if (li.getBoundingClientRect().width < expected * 0.8) { mode = 'flex'; root.setAttribute('data-sc-mode', 'flex'); layout(); }
+      }
+      verifyGrid();
+      if (window.requestAnimationFrame) { window.requestAnimationFrame(verifyGrid); }
+      if (mode === 'flex') { root.setAttribute('data-sc-mode', 'flex'); }
       if (window.ResizeObserver) { new ResizeObserver(layout).observe(topList.parentNode); }
       window.addEventListener('resize', layout);
 
