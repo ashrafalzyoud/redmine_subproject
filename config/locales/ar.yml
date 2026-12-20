@@ -12,3 +12,5 @@ ar:
   subproject_collapse_setting_show_count: "عرض عدد المشاريع الفرعية على المشاريع المطوية"
   subproject_collapse_setting_expand_on_filter: "فتح كل شيء عند تطبيق فلتر"
   subproject_collapse_state_smart: "ذكي (المجموعات الصغيرة مفتوحة والكبيرة مطوية)"
+  subproject_collapse_setting_colors: "لون ثابت لكل قطاع (اختياري)"
+  subproject_collapse_setting_colors_hint: "سطر لكل قطاع: معرّف المشروع = درجة لون (0-360) أو لون hex. باقي القطاعات تاخد ألواناً مختلفة تلقائياً."

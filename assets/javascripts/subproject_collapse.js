@@ -149,14 +149,40 @@
         items.push({ li: li, ul: ul, btn: btn, key: key, depth: depth, count: count });
       });
 
-      // each top-level project gets its own accent colour (stable per project)
-      var HUES = [212, 262, 172, 24, 338, 142, 198, 42];
-      Array.prototype.forEach.call(root.querySelectorAll('li.root'), function (li, i) {
-        var k = projectKey(li, i), h = 0;
-        for (var c = 0; c < k.length; c++) { h = (h * 31 + k.charCodeAt(c)) >>> 0; }
+      // each top-level project (sector) gets its own accent colour:
+      // pinned by the admin setting, else a stable hash, nudged to a free
+      // hue so two sectors on the page never share a colour.
+      var HUES = [212, 262, 172, 24, 338, 142, 198, 42, 292, 4, 92, 232];
+      var taken = {};
+      var rootLis = Array.prototype.slice.call(root.querySelectorAll('li.root'));
+      function hexToHue(hex) {
+        var m = /^#?([0-9a-f]{6})$/i.exec(hex); if (!m) { return null; }
+        var r = parseInt(m[1].substr(0, 2), 16) / 255, g = parseInt(m[1].substr(2, 2), 16) / 255, b = parseInt(m[1].substr(4, 2), 16) / 255;
+        var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, h = 0;
+        if (d) { h = mx === r ? ((g - b) / d) % 6 : (mx === g ? (b - r) / d + 2 : (r - g) / d + 4); }
+        return Math.round(((h * 60) + 360) % 360);
+      }
+      function pinned(key) {
+        var v = cfg.colors && cfg.colors[key]; if (v == null) { return null; }
+        if (/^\d{1,3}$/.test(v)) { return parseInt(v, 10) % 360; }
+        return hexToHue(v);
+      }
+      var keys = rootLis.map(function (li, i) { return projectKey(li, i); });
+      keys.forEach(function (k) { var h = pinned(k); if (h != null) { taken[h] = true; } });
+      rootLis.forEach(function (li, i) {
+        var k = keys[i], hue = pinned(k);
+        if (hue == null) {
+          var h = 0, c;
+          for (c = 0; c < k.length; c++) { h = (h * 31 + k.charCodeAt(c)) >>> 0; }
+          for (c = 0; c < HUES.length; c++) {
+            hue = HUES[(h + c) % HUES.length];
+            if (!taken[hue]) { break; }
+          }
+          taken[hue] = true;
+        }
         li.classList.add('sc-root');
+        li.style.setProperty('--sc-hue', hue);
         if (!childByTag(li, 'UL', 'projects')) { li.setAttribute('data-sc-size', 'leaf'); }
-        li.style.setProperty('--sc-hue', HUES[h % HUES.length]);
       });
 
       if (!items.length) { return; }

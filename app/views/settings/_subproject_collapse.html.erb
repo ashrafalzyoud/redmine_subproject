@@ -16,3 +16,11 @@
     <%= check_box_tag "settings[#{key}]", '1', settings[key].to_s == '1', id: "settings_#{key}" %>
   </p>
 <% end %>
+
+<p>
+  <label for="settings_project_colors"><%= l(:subproject_collapse_setting_colors) %></label>
+  <%= text_area_tag 'settings[project_colors]', settings['project_colors'],
+                    id: 'settings_project_colors', rows: 5, cols: 40,
+                    placeholder: "finance = 212\nvio-7 = #e11d48" %>
+  <br><em class="info"><%= l(:subproject_collapse_setting_colors_hint) %></em>
+</p>

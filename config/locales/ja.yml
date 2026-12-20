@@ -12,3 +12,5 @@ ja:
   subproject_collapse_setting_show_count: "折りたたまれたプロジェクトにサブプロジェクト数を表示"
   subproject_collapse_setting_expand_on_filter: "フィルタ適用時はすべて開く"
   subproject_collapse_state_smart: "スマート(小さなグループは開き、大きなグループは折りたたむ)"
+  subproject_collapse_setting_colors: "部門ごとの固定色(任意)"
+  subproject_collapse_setting_colors_hint: "1行に1部門: プロジェクト識別子 = 色相(0-360)またはHEXカラー。それ以外の部門には異なる色が自動で割り当てられます。"

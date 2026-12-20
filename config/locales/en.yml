@@ -12,3 +12,5 @@ en:
   subproject_collapse_setting_show_count: "Show the number of subprojects on collapsed projects"
   subproject_collapse_setting_expand_on_filter: "Open everything when a filter is applied"
   subproject_collapse_state_smart: "Smart (small groups open, big ones collapsed)"
+  subproject_collapse_setting_colors: "Fixed colour per sector (optional)"
+  subproject_collapse_setting_colors_hint: "One per line: project identifier = hue (0-360) or hex colour. Other sectors get distinct colours automatically."

@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.3.0 - 2026-12-20
+
+### Added
+
+* Every sector (top-level project) gets its own distinct colour: stable per project, shifted to a free hue so two sectors never share one (12-colour palette)
+* Setting "Fixed colour per sector": pin a sector with `identifier = hue (0-360)` or `identifier = #hex`
+
 ## 1.2.0 - 2026-12-20
 
 ### Added
