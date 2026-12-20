@@ -69,13 +69,31 @@
     return cfg.expandOnFilter && /(^|[?&])(f%5B%5D|f\[\]|name=|search=)/.test(window.location.search);
   }
 
-  function defaultOpen(depth) {
+  function defaultOpen(depth, count) {
     if (filtered()) { return true; }
     switch (cfg.defaultState) {
       case 'expanded': return true;
       case 'first_level': return depth === 0;
+      // smart: small families stay open, big ones start collapsed
+      case 'smart': return count <= (depth === 0 ? 6 : 3);
       default: return false;
     }
+  }
+
+  // how much room a project needs, from its number of descendants / depth
+  function sizeClass(n, levels) {
+    if (n === 0) { return 'leaf'; }
+    if (n > 12 || levels >= 3) { return 'lg'; }
+    return n > 4 ? 'md' : 'sm';
+  }
+  function levelsBelow(ul) {
+    var max = 0;
+    Array.prototype.forEach.call(ul.querySelectorAll('ul.projects'), function (u) {
+      var d = 1, p = u.parentNode;
+      while (p && p !== ul) { if (p.tagName === 'UL') { d++; } p = p.parentNode; }
+      if (d > max) { max = d; }
+    });
+    return max + 1;
   }
 
   function el(tag, cls, text) {
@@ -105,6 +123,10 @@
         if (!ul) { leaves.push(head); return; }
 
         li.classList.add('sc-parent');
+        var count = ul.querySelectorAll('li').length;
+        li.setAttribute('data-sc-count', count);
+        li.setAttribute('data-sc-size', sizeClass(count, levelsBelow(ul)));
+        li.setAttribute('data-sc-weight', count >= 8 ? 'big' : (count >= 3 ? 'mid' : 'small'));
         var key = projectKey(li, i);
         var depth = depthOf(li, root);
         var listId = 'sc-list-' + (++uid);
@@ -117,15 +139,14 @@
 
         var badge = null;
         if (cfg.showCount) {
-          var n = ul.querySelectorAll('li').length;
-          badge = el('span', 'sc-count', String(n));
-          badge.title = cfg.labels.count.replace('__COUNT__', n);
+          badge = el('span', 'sc-count', String(count));
+          badge.title = cfg.labels.count.replace('__COUNT__', count);
           // after the project link/name, before the description
           var link = head.querySelector('a');
           if (link && link.parentNode === head) { link.insertAdjacentElement('afterend', badge); } else { head.appendChild(badge); }
         }
 
-        items.push({ li: li, ul: ul, btn: btn, key: key, depth: depth });
+        items.push({ li: li, ul: ul, btn: btn, key: key, depth: depth, count: count });
       });
 
       // each top-level project gets its own accent colour (stable per project)
@@ -134,6 +155,7 @@
         var k = projectKey(li, i), h = 0;
         for (var c = 0; c < k.length; c++) { h = (h * 31 + k.charCodeAt(c)) >>> 0; }
         li.classList.add('sc-root');
+        if (!childByTag(li, 'UL', 'projects')) { li.setAttribute('data-sc-size', 'leaf'); }
         li.style.setProperty('--sc-hue', HUES[h % HUES.length]);
       });
 
@@ -159,7 +181,7 @@
       items.forEach(function (item) {
         var open = useSaved && Object.prototype.hasOwnProperty.call(saved, item.key)
           ? !!saved[item.key]
-          : defaultOpen(item.depth);
+          : defaultOpen(item.depth, item.count);
         setOpen(item, open);
         item.btn.addEventListener('click', function () {
           motion();

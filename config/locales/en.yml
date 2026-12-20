@@ -11,3 +11,4 @@ en:
   subproject_collapse_setting_remember_state: "Remember each user's choice (in the browser)"
   subproject_collapse_setting_show_count: "Show the number of subprojects on collapsed projects"
   subproject_collapse_setting_expand_on_filter: "Open everything when a filter is applied"
+  subproject_collapse_state_smart: "Smart (small groups open, big ones collapsed)"

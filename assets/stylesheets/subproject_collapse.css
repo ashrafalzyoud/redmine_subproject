@@ -79,8 +79,33 @@ html.subproject-collapse-pending #projects-index li > ul.projects { display: non
   transform: translateY(-2px);
   box-shadow: 0 2px 4px rgba(16, 24, 40, 0.06), 0 14px 30px rgba(16, 24, 40, 0.12) !important;
 }
-/* an opened card spans the full row; its children become tiles */
-#projects-index ul.projects.root > li.root.sc-parent:not(.sc-collapsed) { grid-column: 1 / -1; }
+/* ---- data-driven placement --------------------------------------------
+   The script measures each project (data-sc-size from its number of
+   descendants and depth) so an opened card takes only the room it needs:
+     sm  (1-4)            : stays in its column
+     md  (5-12)           : two columns wide
+     lg  (13+ / 3 levels) : the full row
+   Wide spans only when the page is wide enough; dense packing fills holes. */
+#projects-index { container-type: inline-size; }
+#projects-index ul.projects.root > li.root { container-type: inline-size; }
+#projects-index ul.projects.root > li.root[data-sc-size="lg"]:not(.sc-collapsed) { grid-column: 1 / -1; }
+@container (min-width: 720px) {
+  #projects-index ul.projects.root { grid-auto-flow: dense; }
+  #projects-index ul.projects.root > li.root[data-sc-size="md"]:not(.sc-collapsed) { grid-column: span 2; }
+}
+/* collapsed cards: a bigger family gets a stronger count pill */
+#projects-index li[data-sc-weight="mid"] > div .sc-count { background: var(--sc-accent); color: #fff; opacity: 0.85; }
+#projects-index li[data-sc-weight="big"] > div .sc-count { background: var(--sc-accent); color: #fff; }
+
+/* a heavy tile (8+ descendants) gets two columns and a two-column tree */
+@container (min-width: 600px) {
+  #projects-index ul.projects.root > li.root > ul.projects > li[data-sc-weight="big"]:not(.sc-collapsed) { grid-column: span 2; }
+  #projects-index ul.projects.root > li.root > ul.projects > li[data-sc-weight="big"]:not(.sc-collapsed) > ul.projects {
+    column-count: 2;
+    column-gap: 18px;
+  }
+  #projects-index ul.projects.root > li.root > ul.projects > li[data-sc-weight="big"] > ul.projects > li { break-inside: avoid; }
+}
 
 /* ---------- every row ---------- */
 #projects-index ul.projects li > div {

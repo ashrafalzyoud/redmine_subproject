@@ -11,3 +11,4 @@ ja:
   subproject_collapse_setting_remember_state: "各ユーザーの選択を記憶する(ブラウザ内)"
   subproject_collapse_setting_show_count: "折りたたまれたプロジェクトにサブプロジェクト数を表示"
   subproject_collapse_setting_expand_on_filter: "フィルタ適用時はすべて開く"
+  subproject_collapse_state_smart: "スマート(小さなグループは開き、大きなグループは折りたたむ)"

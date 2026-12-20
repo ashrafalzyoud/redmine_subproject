@@ -11,3 +11,4 @@ ar:
   subproject_collapse_setting_remember_state: "تذكّر اختيار كل مستخدم (في المتصفح)"
   subproject_collapse_setting_show_count: "عرض عدد المشاريع الفرعية على المشاريع المطوية"
   subproject_collapse_setting_expand_on_filter: "فتح كل شيء عند تطبيق فلتر"
+  subproject_collapse_state_smart: "ذكي (المجموعات الصغيرة مفتوحة والكبيرة مطوية)"

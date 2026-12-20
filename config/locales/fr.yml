@@ -11,3 +11,4 @@ fr:
   subproject_collapse_setting_remember_state: "Mémoriser le choix de chaque utilisateur (dans le navigateur)"
   subproject_collapse_setting_show_count: "Afficher le nombre de sous-projets sur les projets pliés"
   subproject_collapse_setting_expand_on_filter: "Tout ouvrir lorsqu'un filtre est appliqué"
+  subproject_collapse_state_smart: "Intelligent (petits groupes ouverts, grands pliés)"

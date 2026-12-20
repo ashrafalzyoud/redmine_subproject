@@ -11,3 +11,4 @@ de:
   subproject_collapse_setting_remember_state: "Auswahl jedes Benutzers merken (im Browser)"
   subproject_collapse_setting_show_count: "Anzahl der Unterprojekte bei eingeklappten Projekten anzeigen"
   subproject_collapse_setting_expand_on_filter: "Bei aktivem Filter alles aufklappen"
+  subproject_collapse_state_smart: "Intelligent (kleine Gruppen offen, große eingeklappt)"
