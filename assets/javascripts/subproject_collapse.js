@@ -257,6 +257,9 @@
       }
       function layout() {
         if (!topList) { return; }
+        // the theme may make #projects-index a flex/grid row: stack toolbar and list
+        imp(root, { display: 'block', 'flex-direction': 'column', width: 'auto', 'max-width': 'none' });
+        imp(bar, { display: 'flex', width: '100%', 'max-width': '100%', flex: '0 0 100%', float: 'none', clear: 'both', 'box-sizing': 'border-box' });
         var holder = topList.parentNode;
         var w = holder.getBoundingClientRect().width || root.getBoundingClientRect().width || window.innerWidth;
         var GAP = 18, MIN = 330;
@@ -267,7 +270,8 @@
           display: 'grid', 'grid-template-columns': 'repeat(' + cols + ', minmax(0, 1fr))',
           columns: 'auto', 'column-count': 'auto', gap: GAP + 'px', 'align-items': 'start',
           'grid-auto-flow': 'row dense', 'grid-template-rows': 'none', 'grid-auto-rows': 'auto', 'grid-auto-columns': 'auto', width: '100%', 'max-width': 'none', height: 'auto',
-          'max-height': 'none', float: 'none', margin: '0', padding: '0', 'box-sizing': 'border-box'
+          'max-height': 'none', float: 'none', margin: '0', padding: '0', 'box-sizing': 'border-box',
+          flex: '0 0 100%', 'inline-size': '100%', 'min-width': '0', 'padding-inline': '0', 'margin-inline': '0', border: '0', position: 'static', transform: 'none', zoom: '1'
         });
         Array.prototype.forEach.call(topList.children, function (li) {
           if (li.tagName !== 'LI') { return; }
