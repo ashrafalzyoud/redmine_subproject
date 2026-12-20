@@ -29,7 +29,6 @@
   column-width: auto !important;
   -webkit-column-count: 1;
   -webkit-column-width: auto;
-  container-type: inline-size;
   min-inline-size: 0;
   margin-block: 16px 24px;
   padding: 16px;
@@ -1005,14 +1004,14 @@
   border-radius: 9px;
 }
 
-@container (max-width: 1160px) {
+@media (max-width: 1240px) {
   #projects-index.sc-enhanced ul.projects.sc-content[data-view="cards"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   #projects-index.sc-enhanced .sc-content[data-view="cards"] > .sc-project { grid-column: span 3; }
   #projects-index.sc-enhanced .sc-content[data-view="cards"] > .sc-project[data-sc-size="large"]:not(.sc-collapsed),
   #projects-index.sc-enhanced .sc-content[data-view="cards"] > .sc-project[data-sc-size="medium"]:not(.sc-collapsed),
   #projects-index.sc-enhanced .sc-content[data-view="cards"] > .sc-project[data-sc-wide]:not(.sc-collapsed) { grid-column: 1 / -1; }
 }
-@container (max-width: 960px) {
+@media (max-width: 1040px) {
   #projects-index.sc-enhanced .sc-kpis { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
   #projects-index.sc-enhanced ul.projects.sc-content[data-view="tree"] .sc-project > .sc-row {
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) auto;
@@ -1030,12 +1029,12 @@
   #projects-index.sc-enhanced ul.projects.sc-content[data-view="table"] { min-inline-size: 860px; box-sizing: border-box; }
 }
 
-@container (max-width: 650px) {
+@media (max-width: 730px) {
   #projects-index.sc-enhanced ul.projects.sc-content[data-view="cards"] { grid-template-columns: minmax(0, 1fr); }
   #projects-index.sc-enhanced .sc-content[data-view="cards"] > .sc-project { grid-column: 1 / -1; }
   #projects-index.sc-enhanced .sc-content[data-view="compact"] > .sc-project[data-sc-size="large"]:not(.sc-collapsed) { grid-column: 1 / -1; }
 }
-@container (max-width: 570px) {
+@media (max-width: 650px) {
   #projects-index.sc-enhanced .sc-toolbar { padding: 10px; }
   #projects-index.sc-enhanced .sc-search-wrap { max-inline-size: none; flex: 1 1 100%; }
   #projects-index.sc-enhanced .sc-view-switch { inline-size: 100%; }

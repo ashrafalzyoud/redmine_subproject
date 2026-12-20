@@ -56,6 +56,9 @@ module RedmineSubprojectCollapse
         # Identical to Issue#done_ratio: a configured status percentage takes precedence.
         ratio = Arel::Nodes::NamedFunction.new('COALESCE', [status[:default_done_ratio], ratio])
       end
+      # A closed issue is finished work: count it as 100% so projects with many
+      # closed issues are not understated when closing does not set the ratio.
+      ratio = Arel::Nodes::Case.new.when(status[:is_closed].eq(true)).then(100).else(ratio)
 
       rows = Issue.visible(@user).where(project_id: ids).joins(:status).
         group(issue[:project_id]).pluck(

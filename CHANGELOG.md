@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.0.2 - 2026-12-20
+
+### Changed
+
+* Default state is now **collapsed** (everything folded); "Smart" stays available as an option. An unknown or missing setting falls back to collapsed. If you already saved the plugin settings, pick "All collapsed" once under Administration -> Plugins -> Configure.
+* Closed issues count as 100% when computing a project's progress, so projects with many closed issues are no longer understated.
+
+### Fixed
+
+* Removed CSS container queries (`container-type` / `@container`), which made card columns collapse to ~75px on some themes; responsive rules now use plain `@media` queries.
+
+### Added
+
+* `test/standalone_test.rb` runs without Redmine (`ruby test/standalone_test.rb`); `test/verify_project_metadata.rb` remains the full check via `rails runner`.
+
 ## 2.0.1 - 2026-12-20
 
 * Added a remembered display option for showing or hiding per-project rollups, status, progress, task details and action shortcuts in the portfolio views.

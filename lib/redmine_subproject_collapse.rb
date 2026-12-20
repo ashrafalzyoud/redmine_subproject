@@ -2,7 +2,7 @@
 
 module RedmineSubprojectCollapse
   DEFAULT_SETTINGS = {
-    'default_state' => 'smart', # smart | collapsed | first_level | expanded
+    'default_state' => 'collapsed', # collapsed | first_level | expanded | smart
     'default_view' => 'cards',
     'remember_state' => '1',
     'show_count' => '1',
@@ -11,7 +11,7 @@ module RedmineSubprojectCollapse
     'project_colors' => ''
   }.freeze
 
-  STATES = %w[smart collapsed first_level expanded].freeze
+  STATES = %w[collapsed first_level expanded smart].freeze
   VIEWS = %w[cards tree table compact org].freeze
 
   LABEL_KEYS = {
@@ -56,7 +56,7 @@ module RedmineSubprojectCollapse
     # Configuration handed to the browser as JSON (see _head.html.erb).
     def client_config(user_id, projects: {})
       s = settings
-      state = STATES.include?(s['default_state']) ? s['default_state'] : 'smart'
+      state = STATES.include?(s['default_state']) ? s['default_state'] : 'collapsed'
       view = VIEWS.include?(s['default_view']) ? s['default_view'] : 'cards'
       {
         defaultState: state,
