@@ -1086,6 +1086,43 @@
   }
 }
 
+#projects-index.sc-enhanced ul.projects.sc-content[data-view="cards"] > .sc-root > .sc-children > .sc-project > .sc-row .sc-rollup-count { display: none; }
+#projects-index.sc-enhanced .sc-content[data-view="cards"] > .sc-root.sc-collapsed > .sc-row .sc-project-name > a.project,
+#projects-index.sc-enhanced .sc-content[data-view="cards"] > .sc-root:not(.sc-parent) > .sc-row .sc-project-name > a.project {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+}
+/* Uniform tiles: every collapsed card / first-level tile gets the same minimum
+   height, titles are clamped, and the metric strip sits at the bottom. */
+#projects-index.sc-enhanced ul.projects.sc-content[data-view="cards"] { align-items: stretch; }
+#projects-index.sc-enhanced .sc-content[data-view="cards"] > .sc-project.sc-collapsed,
+#projects-index.sc-enhanced .sc-content[data-view="cards"] > .sc-project:not(.sc-parent) {
+  min-block-size: 150px;
+}
+#projects-index.sc-enhanced ul.projects.sc-content[data-view="cards"] > .sc-project > .sc-children {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  grid-auto-rows: minmax(150px, auto);
+  align-items: stretch;
+}
+#projects-index.sc-enhanced ul.projects.sc-content[data-view="cards"] > .sc-root > .sc-children > .sc-project {
+  min-block-size: 150px;
+  box-sizing: border-box;
+}
+#projects-index.sc-enhanced ul.projects.sc-content[data-view="cards"] > .sc-root > .sc-children > .sc-project:not(.sc-collapsed).sc-parent {
+  grid-column: 1 / -1;
+}
+#projects-index.sc-enhanced ul.projects.sc-content[data-view="cards"] > .sc-project > .sc-row,
+#projects-index.sc-enhanced ul.projects.sc-content[data-view="cards"] > .sc-root > .sc-children > .sc-project > .sc-row {
+  flex: 1 1 auto;
+  align-content: space-between;
+}
+#projects-index.sc-enhanced ul.projects.sc-content[data-view="cards"] > .sc-root > .sc-children > .sc-project > .sc-row .sc-project-name > a.project {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
 #projects-index.sc-enhanced:fullscreen { padding: 20px; border-radius: 0; margin: 0; overflow: auto; }
 #projects-index.sc-enhanced .sc-fullscreen { margin-inline-start: auto; }
 
