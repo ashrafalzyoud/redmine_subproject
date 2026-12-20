@@ -1269,6 +1269,46 @@
   overflow: hidden;
 }
 
+/* Table: sector by sector, subprojects indented one under the other, numbered. */
+#projects-index.sc-enhanced .sc-seq { display: none; }
+#projects-index.sc-enhanced .sc-content[data-view="table"] .sc-seq {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-inline-size: 2.4em;
+  justify-content: center;
+  padding: 1px 6px;
+  margin-block-start: .2em;
+  border-radius: 5px;
+  background: var(--sc-sector-tint);
+  color: var(--sc-sector);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+#projects-index.sc-enhanced ul.projects.sc-content[data-view="table"] .sc-project > .sc-row { background: var(--sc-surface); }
+#projects-index.sc-enhanced .sc-content[data-view="table"] .sc-project:nth-child(even) > .sc-row { background: var(--sc-surface); }
+#projects-index.sc-enhanced .sc-content[data-view="table"] .sc-project > .sc-row .sc-project-main {
+  padding-inline-start: calc(var(--sc-depth, 0) * 26px);
+  position: relative;
+}
+#projects-index.sc-enhanced ul.projects.sc-content[data-view="table"] .sc-project:not(.sc-root) > .sc-row {
+  border-inline-start: 3px solid var(--sc-sector-line);
+}
+#projects-index.sc-enhanced .sc-content[data-view="table"] .sc-project:not(.sc-root) > .sc-row .sc-project-name > a.project {
+  font-weight: 560;
+  font-size: 14px;
+}
+#projects-index.sc-enhanced ul.projects.sc-content[data-view="table"] .sc-root > .sc-row {
+  background: var(--sc-sector-tint);
+  border-inline-start: 5px solid var(--sc-sector);
+  border-block-start: 1px solid var(--sc-sector-line);
+}
+#projects-index.sc-enhanced .sc-content[data-view="table"] .sc-root:not(:first-child) { margin-block-start: 10px; }
+#projects-index.sc-enhanced ul.projects.sc-content[data-view="table"] .sc-root > .sc-row .sc-project-name > a.project { font-size: 16px; font-weight: 750; }
+#projects-index.sc-enhanced ul.projects.sc-content[data-view="table"] .sc-root > .sc-row:hover { background: var(--sc-sector-tint); filter: brightness(.97); }
+
 /* Without project details the tiles can be compact. */
 #projects-index.sc-enhanced.sc-hide-details .sc-content[data-view="cards"] > .sc-project.sc-collapsed,
 #projects-index.sc-enhanced.sc-hide-details .sc-content[data-view="cards"] > .sc-project:not(.sc-parent),

@@ -338,6 +338,9 @@
         badge.setAttribute('aria-label', badge.title);
         title.append(badge);
       }
+      record.seqNode = element('span', 'sc-seq');
+      record.seqNode.setAttribute('aria-hidden', 'true');
+      title.prepend(record.seqNode);
       identity.append(title);
       const path = element('div', 'sc-project-path', record.path.length ? record.path.join(' / ') : record.key);
       path.title = record.key;
@@ -692,7 +695,14 @@
         });
         appendBranch(top, list);
       } else {
-        sortRecords(records).forEach(record => list.append(record.li));
+        // Table: one row per project, ordered sector by sector (depth first) and numbered 1, 1.1, 1.1.1 ...
+        const appendRows = (siblings, prefix) => sortRecords(siblings).forEach((record, position) => {
+          const number = prefix ? prefix + '.' + (position + 1) : String(position + 1);
+          record.seqNode.textContent = number;
+          list.append(record.li);
+          appendRows(record.children, number);
+        });
+        appendRows(top, '');
       }
       root.dataset.view = view;
       list.dataset.view = view;
