@@ -1,6 +1,6 @@
 # Redmine Subproject Collapse — Project Portfolio
 
-![Plugin version](https://img.shields.io/badge/Redmine_Plugin-v2.0.4-blue) ![Redmine](https://img.shields.io/badge/Redmine-5%20%7C%206%20%7C%207-red)
+![Plugin version](https://img.shields.io/badge/Redmine_Plugin-v2.0.5-blue) ![Redmine](https://img.shields.io/badge/Redmine-5%20%7C%206%20%7C%207-red)
 
 A project portfolio integrated with Redmine's projects page, with five layouts for navigating sectors, departments and projects, and permission-aware issue indicators.
 

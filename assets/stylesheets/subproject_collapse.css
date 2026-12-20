@@ -1165,6 +1165,78 @@
 #projects-index.sc-enhanced .sc-actionbar:not(:has(.sc-fullscreen)) .sc-reset { margin-inline-start: auto; }
 
 
+/* Tile titles: icon stays at the start of the first line, the text wraps beside it. */
+#projects-index.sc-enhanced .sc-project-name { flex-wrap: nowrap; align-items: flex-start; }
+#projects-index.sc-enhanced .sc-project-name::before { margin-block-start: .45em; }
+#projects-index.sc-enhanced ul.projects .sc-project-name > a.project { flex: 1 1 0; min-inline-size: 0; line-height: 1.45; }
+#projects-index.sc-enhanced .sc-project-name > :not(a.project):not(.sc-count) { flex: 0 0 auto; margin-block-start: .2em; }
+#projects-index.sc-enhanced .sc-project-name > .sc-count { flex: 0 0 auto; margin-block-start: .15em; }
+
+/* Coloured toolbar actions with icons. */
+#projects-index.sc-enhanced .sc-actionbar { --ic: var(--sc-accent); }
+#projects-index.sc-enhanced .sc-actionbar :is(.sc-btn, .sc-chip)::before {
+  content: "";
+  flex: 0 0 auto;
+  inline-size: 17px;
+  block-size: 17px;
+  margin-inline-end: 6px;
+  background-color: currentColor;
+  -webkit-mask: var(--sc-icon) center / contain no-repeat;
+  mask: var(--sc-icon) center / contain no-repeat;
+}
+#projects-index.sc-enhanced .sc-actionbar :is(.sc-btn, .sc-chip) { display: inline-flex; align-items: center; justify-content: center; font-weight: 600; }
+#projects-index.sc-enhanced .sc-btn-expand {
+  --sc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 7l6 6 6-6M6 13l6 6 6-6'/%3E%3C/svg%3E");
+  color: #fff; background: #1f9d63; border-color: #1f9d63;
+}
+#projects-index.sc-enhanced .sc-btn-collapse {
+  --sc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 11l6-6 6 6M6 17l6-6 6 6'/%3E%3C/svg%3E");
+  color: #fff; background: #6d4bd8; border-color: #6d4bd8;
+}
+#projects-index.sc-enhanced .sc-segment .sc-btn-expand:hover { background: #178552; }
+#projects-index.sc-enhanced .sc-segment .sc-btn-collapse:hover { background: #5b3cc0; }
+#projects-index.sc-enhanced .sc-segment .sc-btn-collapse { border-inline-start: 1px solid rgba(255,255,255,.55); }
+#projects-index.sc-enhanced .sc-chip-desc {
+  --sc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4 6h16M4 11h16M4 16h10'/%3E%3C/svg%3E");
+  --chip: #0e8a9a;
+}
+#projects-index.sc-enhanced .sc-details-label {
+  --sc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M5 19v-8M12 19V5M19 19v-10'/%3E%3C/svg%3E");
+  --chip: #d9730d;
+}
+#projects-index.sc-enhanced .sc-actionbar .sc-chip {
+  position: relative;
+  color: var(--chip);
+  border-color: color-mix(in srgb, var(--chip) 45%, transparent);
+  background: color-mix(in srgb, var(--chip) 7%, var(--sc-surface));
+}
+#projects-index.sc-enhanced .sc-actionbar .sc-chip:has(input:checked) {
+  color: #fff;
+  background: var(--chip);
+  border-color: var(--chip);
+}
+#projects-index.sc-enhanced .sc-actionbar .sc-chip input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+#projects-index.sc-enhanced .sc-actionbar .sc-chip:has(input:focus-visible) { outline: 2px solid var(--chip); outline-offset: 2px; }
+#projects-index.sc-enhanced .sc-actionbar .sc-fullscreen {
+  --sc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'/%3E%3C/svg%3E");
+  color: #2f5bd6; border-color: #9db3f0; background: #eef3ff;
+}
+#projects-index.sc-enhanced .sc-actionbar .sc-reset {
+  --sc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5'/%3E%3C/svg%3E");
+  color: #c2362f; border-color: #efb1ad; background: #fff1f0;
+}
+#projects-index.sc-enhanced .sc-actionbar .sc-fullscreen:hover { background: #e0e9ff; }
+#projects-index.sc-enhanced .sc-actionbar .sc-reset:hover { background: #ffe0dd; }
+
+
 /* Uniform tiles: every collapsed card / first-level tile gets the same minimum
    height, titles are clamped, and the metric strip sits at the bottom. */
 #projects-index.sc-enhanced ul.projects.sc-content[data-view="cards"] { align-items: stretch; }
@@ -1195,6 +1267,20 @@
   -webkit-line-clamp: 2;
   line-clamp: 2;
   overflow: hidden;
+}
+
+/* Without project details the tiles can be compact. */
+#projects-index.sc-enhanced.sc-hide-details .sc-content[data-view="cards"] > .sc-project.sc-collapsed,
+#projects-index.sc-enhanced.sc-hide-details .sc-content[data-view="cards"] > .sc-project:not(.sc-parent),
+#projects-index.sc-enhanced.sc-hide-details ul.projects.sc-content[data-view="cards"] > .sc-root > .sc-children > .sc-project {
+  min-block-size: 96px;
+}
+#projects-index.sc-enhanced.sc-hide-details ul.projects.sc-content[data-view="cards"] > .sc-project > .sc-children {
+  grid-auto-rows: minmax(96px, auto);
+}
+#projects-index.sc-enhanced.sc-hide-details ul.projects.sc-content[data-view="cards"] > .sc-root > .sc-children > .sc-project > .sc-row .sc-project-name > a.project {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
 }
 
 #projects-index.sc-enhanced:fullscreen { padding: 20px; border-radius: 0; margin: 0; overflow: auto; }

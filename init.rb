@@ -6,7 +6,7 @@ Redmine::Plugin.register :redmine_subproject_collapse do
   name 'Redmine Project Workspace'
   author 'Anton Sergeev, Liane Hampe, xmera Solutions GmbH'
   description 'Project directory with hierarchy, cards, table, organization chart and visible issue metrics'
-  version '2.0.4'
+  version '2.0.5'
   url 'https://github.com/ashrafalzyoud/redmine_subproject'
   author_url 'https://github.com/liaham'
 

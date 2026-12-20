@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.0.5 - 2026-12-20
+
+### Fixed
+
+* Opening a saved project query (`?query_id=...`) no longer expands every sector; only real filters (`f[]`, `name`, `search`) do.
+* Tile titles are aligned: the folder icon always sits on the first line and the text wraps beside it.
+
+### Changed
+
+* Project details are hidden by default (remembered once toggled); default view is collapsed and sorted by most subprojects.
+* Toolbar actions are coloured and carry icons (expand/collapse, descriptions, details, fullscreen, reset); toggles are pills that fill when active.
+* Tiles are more compact (96px) while project details are hidden.
+
 ## 2.0.4 - 2026-12-20
 
 ### Changed

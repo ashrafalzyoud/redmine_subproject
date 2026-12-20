@@ -96,7 +96,7 @@
   function serverFiltered() {
     if (!cfg.expandOnFilter) return false;
     const params = new URLSearchParams(window.location.search);
-    return params.has('f[]') || params.has('name') || params.has('search') || params.has('query_id');
+    return params.has('f[]') || params.has('name') || params.has('search');
   }
 
   function capture(list) {
@@ -195,7 +195,7 @@
     let view = views.includes(preferences.view) ? preferences.view : defaultView;
     let sort = sortModes.includes(preferences.sortV3) ? preferences.sortV3 : 'mostSubprojects';
     let showDescriptions = preferences.descriptions !== false;
-    let showDetails = preferences.details !== false;
+    let showDetails = preferences.detailsV3 === true;
     let filter = 'all';
     let sector = 'allSectors';
     let query = '';
@@ -210,7 +210,7 @@
     const kpiValues = Object.create(null);
 
     function savePreferences() {
-      writeStorage(preferenceKey, { view, sortV3: sort, descriptions: showDescriptions, details: showDetails, favorites });
+      writeStorage(preferenceKey, { view, sortV3: sort, descriptions: showDescriptions, detailsV3: showDetails, favorites });
     }
 
     function defaultOpen(record) {
@@ -523,7 +523,7 @@
       collapseButton = button('sc-btn sc-btn-collapse', labels.collapseAll, () => toggleAll(false));
       segment.append(expandButton, collapseButton);
       actionbar.append(segment);
-      const checkboxLabel = element('label', 'sc-descriptions sc-chip');
+      const checkboxLabel = element('label', 'sc-descriptions sc-chip sc-chip-desc');
       descriptionToggle = element('input');
       descriptionToggle.type = 'checkbox';
       descriptionToggle.checked = showDescriptions;
@@ -573,8 +573,8 @@
         view = defaultView;
         showDescriptions = true;
         descriptionToggle.checked = true;
-        showDetails = true;
-        detailsToggle.checked = true;
+        showDetails = false;
+        detailsToggle.checked = false;
         records.forEach(record => {
           delete state[record.key];
           record.expanded = defaultOpen(record);
