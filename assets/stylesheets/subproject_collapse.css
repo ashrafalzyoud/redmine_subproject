@@ -67,6 +67,11 @@ html.subproject-collapse-pending #projects-index#projects-index li > ul.projects
   grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)) !important;
   columns: auto !important;
   column-count: auto !important;
+  /* some themes use column flow / masonry: force plain row flow */
+  grid-auto-flow: row dense !important;
+  grid-template-rows: none !important;
+  grid-auto-rows: auto !important;
+  grid-auto-columns: auto !important;
   gap: 18px !important;
   align-items: start;
   list-style: none;

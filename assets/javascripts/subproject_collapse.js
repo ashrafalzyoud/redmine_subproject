@@ -249,7 +249,7 @@
         imp(topList, {
           display: 'grid', 'grid-template-columns': 'repeat(' + cols + ', minmax(0, 1fr))',
           columns: 'auto', 'column-count': 'auto', gap: GAP + 'px', 'align-items': 'start',
-          'grid-auto-flow': 'row dense', width: '100%', 'max-width': 'none', height: 'auto',
+          'grid-auto-flow': 'row dense', 'grid-template-rows': 'none', 'grid-auto-rows': 'auto', 'grid-auto-columns': 'auto', width: '100%', 'max-width': 'none', height: 'auto',
           'max-height': 'none', float: 'none', margin: '0', padding: '0', 'box-sizing': 'border-box'
         });
         Array.prototype.forEach.call(topList.children, function (li) {
