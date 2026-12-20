@@ -24,7 +24,7 @@
     empty: 'No projects match your filters.', showing: '__SHOWN__ of __TOTAL__ projects',
     descriptions: 'Descriptions', showDetails: 'Project details', expandAll: 'Expand all', collapseAll: 'Collapse all',
     expand: 'Show subprojects', collapse: 'Hide subprojects', count: 'Subprojects: __COUNT__',
-    totalIssues: 'Total issues', noMetrics: 'No visible issues', reset: 'Reset'
+    advancedView: 'Advanced view', nativeView: 'Standard view', totalIssues: 'Total issues', noMetrics: 'No visible issues', reset: 'Reset'
   }, cfg.labels || {});
   const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
   const preferenceKey = cfg.storageKey + ':preferences:v2';
@@ -490,6 +490,10 @@
         switcher.append(viewButton);
       });
       primary.append(switcher);
+      const nativeButton = element('button', 'sc-mode-btn sc-mode-native', labels.nativeView);
+      nativeButton.type = 'button';
+      nativeButton.addEventListener('click', () => setMode('native'));
+      primary.append(nativeButton);
       bar.append(primary);
       const controls = element('div', 'sc-controls');
       const fields = element('div', 'sc-fields');
@@ -967,9 +971,28 @@
     }
   }
 
+  function setMode(mode) {
+    try {
+      document.cookie = (cfg.modeCookie || 'sc_mode') + '=' + mode + '; path=/; max-age=31536000; SameSite=Lax';
+    } catch (_) { /* Cookies can be blocked. */ }
+    window.location.reload();
+  }
+
+  // Standard (native) mode: leave Redmine's own list untouched and only offer the switch.
+  function offerAdvanced(root) {
+    if (root.previousElementSibling && root.previousElementSibling.classList.contains('sc-mode-bar')) return;
+    const bar = element('div', 'sc-mode-bar');
+    const open = element('button', 'sc-mode-btn sc-mode-advanced', labels.advancedView);
+    open.type = 'button';
+    open.addEventListener('click', () => setMode('advanced'));
+    bar.append(open);
+    root.before(bar);
+  }
+
   function init() {
     const root = document.getElementById('projects-index');
     if (!root || root.classList.contains('sc-enhanced')) return;
+    if (cfg.mode === 'native') { offerAdvanced(root); return; }
     const list = child(root, 'UL', 'projects');
     if (!list || !list.children.length) return;
     try { start(root, list, capture(list)); } catch (error) {

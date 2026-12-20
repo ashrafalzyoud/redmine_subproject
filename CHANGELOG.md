@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.0.8 - 2026-12-20
+
+### Added
+
+* **Standard / Advanced switch.** The projects page now opens with Redmine's own list by default and shows an "Advanced view" button above it; the advanced workspace has a "Standard view" button in its toolbar. The choice is stored in a cookie (`sc_mode`), so the server skips the metrics queries entirely while a user stays on the standard list.
+* New admin setting "Projects page shows" (Administration -> Plugins -> Configure) to choose the default for users who have not switched: standard (default) or advanced.
+
 ## 2.0.7 - 2026-12-20
 
 ### Changed

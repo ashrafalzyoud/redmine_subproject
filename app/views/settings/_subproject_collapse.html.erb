@@ -2,6 +2,15 @@
 <% views = RedmineSubprojectCollapse::VIEWS.map { |v| [l("subproject_collapse_#{v}", default: I18n.t("subproject_collapse_#{v}", locale: :en)), v] } %>
 <% settings = RedmineSubprojectCollapse::DEFAULT_SETTINGS.merge(settings) %>
 
+<% modes = RedmineSubprojectCollapse::MODES.map { |m| [l("subproject_collapse_mode_#{m}", default: I18n.t("subproject_collapse_mode_#{m}", locale: :en)), m] } %>
+<p>
+  <label for="settings_default_mode"><%= l(:subproject_collapse_setting_default_mode, default: I18n.t(:subproject_collapse_setting_default_mode, locale: :en)) %></label>
+  <%= select_tag 'settings[default_mode]',
+                 options_for_select(modes, settings['default_mode']),
+                 id: 'settings_default_mode' %>
+  <em class="info"><%= l(:subproject_collapse_setting_default_mode_hint, default: I18n.t(:subproject_collapse_setting_default_mode_hint, locale: :en)) %></em>
+</p>
+
 <p>
   <label for="settings_default_view"><%= l(:subproject_collapse_setting_default_view, default: I18n.t(:subproject_collapse_setting_default_view, locale: :en)) %></label>
   <%= select_tag 'settings[default_view]',

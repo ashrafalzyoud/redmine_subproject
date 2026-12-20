@@ -1,9 +1,10 @@
 <% if controller_name == 'projects' && action_name == 'index' %>
   <% entries = @entries || @projects %>
   <% native_board = (!@query.respond_to?(:display_type) || @query.display_type == 'board') && (!@query.respond_to?(:valid?) || @query.valid?) %>
-  <% projects = native_board ? RedmineSubprojectCollapse::ProjectMetadata.new(User.current, entries, self).as_json : {} %>
+  <% mode = RedmineSubprojectCollapse.mode_for(cookies[RedmineSubprojectCollapse::MODE_COOKIE]) %>
+  <% projects = native_board && mode == 'advanced' ? RedmineSubprojectCollapse::ProjectMetadata.new(User.current, entries, self).as_json : {} %>
   <%= tag.meta name: 'subproject-collapse-config',
-               content: RedmineSubprojectCollapse.client_config(User.current.id, projects: projects).to_json %>
+               content: RedmineSubprojectCollapse.client_config(User.current.id, projects: projects, mode: mode).to_json %>
   <%= javascript_include_tag 'subproject_collapse', plugin: 'redmine_subproject_collapse' %>
   <%= stylesheet_link_tag 'subproject_collapse', plugin: 'redmine_subproject_collapse' %>
 <% end %>

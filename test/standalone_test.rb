@@ -48,6 +48,18 @@ class StandaloneTest < Minitest::Test
     assert_equal({'finance' => '212', 'vio-7' => '#e11d48'}, got)
   end
 
+  def test_default_mode_is_native
+    assert_equal 'native', M.mode_for(nil)
+    assert_equal 'native', M.client_config(1)[:mode]
+  end
+
+  def test_cookie_wins_over_admin_default
+    Setting.plugin_redmine_subproject_collapse = {'default_mode' => 'advanced'}
+    assert_equal 'advanced', M.mode_for(nil)
+    assert_equal 'native', M.mode_for('native')
+    assert_equal 'advanced', M.mode_for('garbage')
+  end
+
   def test_config_shape
     c = M.client_config(7)
     assert_equal 'redmine_subproject_collapse:7', c[:storageKey]

@@ -3,6 +3,7 @@
 module RedmineSubprojectCollapse
   DEFAULT_SETTINGS = {
     'default_state' => 'collapsed', # collapsed | first_level | expanded
+    'default_mode' => 'native', # native (Redmine's own list) | advanced
     'default_view' => 'cards',
     'remember_state' => '1',
     'show_count' => '1',
@@ -13,6 +14,8 @@ module RedmineSubprojectCollapse
 
   STATES = %w[collapsed first_level expanded].freeze
   VIEWS = %w[cards tree table compact org].freeze
+  MODES = %w[native advanced].freeze
+  MODE_COOKIE = 'sc_mode'
 
   LABEL_KEYS = {
     expandAll: :expand_all, collapseAll: :collapse_all,
@@ -34,7 +37,8 @@ module RedmineSubprojectCollapse
     portfolio: :portfolio, zoomIn: :zoom_in, zoomOut: :zoom_out, fit: :fit,
     details: :details, done: :done, actions: :actions, directIssues: :direct_issues,
     rootProject: :root_project, updated: :updated, closedIssues: :closed_issues,
-    fullscreen: :fullscreen, exitFullscreen: :exit_fullscreen, showDetails: :show_details
+    fullscreen: :fullscreen, exitFullscreen: :exit_fullscreen, showDetails: :show_details,
+    advancedView: :advanced_view, nativeView: :native_view
   }.freeze
 
   class << self
@@ -53,12 +57,21 @@ module RedmineSubprojectCollapse
       end
     end
 
+    # The user's choice (cookie, set by the toggle button) wins over the admin default.
+    def mode_for(cookie_value)
+      return cookie_value if MODES.include?(cookie_value)
+
+      MODES.include?(settings['default_mode']) ? settings['default_mode'] : 'native'
+    end
+
     # Configuration handed to the browser as JSON (see _head.html.erb).
-    def client_config(user_id, projects: {})
+    def client_config(user_id, projects: {}, mode: nil)
       s = settings
       state = STATES.include?(s['default_state']) ? s['default_state'] : 'collapsed'
       view = VIEWS.include?(s['default_view']) ? s['default_view'] : 'cards'
       {
+        mode: MODES.include?(mode) ? mode : mode_for(nil),
+        modeCookie: MODE_COOKIE,
         defaultState: state,
         defaultView: view,
         remember: s['remember_state'] == '1',
