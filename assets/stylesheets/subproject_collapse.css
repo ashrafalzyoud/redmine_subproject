@@ -1365,6 +1365,13 @@ html.sc-booting #projects-index::before {
 @keyframes sc-boot-shimmer { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { html.sc-booting #projects-index::before { animation: none; } }
 
+/* Redmine 5 draws the membership / bookmark icon as a background image of the link. Keep room for it
+   at the start of the title and pin it to the first line instead of letting it sit over the text. */
+#projects-index.sc-enhanced ul.projects .sc-project-name > a.project.sc-bg-icon {
+  padding-inline-start: 22px;
+  background-position-y: .32em;
+}
+
 /* Mode switch buttons (standard <-> advanced). */
 .sc-mode-bar { display: flex; justify-content: flex-start; margin: 0 0 12px; }
 .sc-mode-btn {

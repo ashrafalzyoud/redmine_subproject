@@ -955,6 +955,10 @@
       display.append(tableHead, treeHead, chartTools, chartViewport);
       root.append(dashboard, toolbar, resultsWrap, display, empty);
       root.classList.add('sc-enhanced');
+      // Themes that draw link icons as CSS background images (Redmine 5) need room for them.
+      root.querySelectorAll('a.project.icon').forEach(link => {
+        try { if (window.getComputedStyle(link).backgroundImage !== 'none') link.classList.add('sc-bg-icon'); } catch (_) { /* ignore */ }
+      });
       root.classList.toggle('sc-no-metrics', !hasMetrics);
       applyLayout();
       updateVisibility();

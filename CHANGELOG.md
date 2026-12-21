@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.0.11 - 2026-12-21
+
+### Fixed
+
+* Redmine 5: the membership / bookmark icon (drawn by the theme as a background image of the project link) no longer sits on top of the title text. The title now keeps room for it and the icon is pinned to the first line. Detected at runtime, so Redmine 6/7 (which draw icons differently) are unaffected.
+
 ## 2.0.10 - 2026-12-21
 
 ### Changed
