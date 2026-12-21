@@ -1397,12 +1397,13 @@ html.sc-booting #projects-index::before {
 .sc-mode-advanced:hover { filter: brightness(1.07); transform: translateY(-1px); box-shadow: 0 4px 10px rgba(37, 99, 235, .3); }
 .sc-mode-native {
   --sc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01'/%3E%3C/svg%3E");
-  color: #475569;
-  background: #f1f5f9;
-  border: 1px solid #cbd5e1;
+  color: #fff;
+  border: 0;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 55%, #1d4ed8 100%);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .16), inset 0 1px 0 rgba(255, 255, 255, .22);
   margin-inline-start: auto;
 }
-.sc-mode-native:hover { background: #e2e8f0; }
+.sc-mode-native:hover { filter: brightness(1.07); transform: translateY(-1px); box-shadow: 0 4px 10px rgba(37, 99, 235, .3); }
 .sc-mode-btn:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
 
 /* Without project details the tiles can be compact. */
